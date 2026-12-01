@@ -49,7 +49,7 @@
 @media(max-width:900px){.intro,.lab,.prop,.prop form{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.judge{grid-template-columns:1fr}.judge .map{display:none}.portal{inset:6% 10%}.top .btn{display:none}}
 .enq-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.enq-status{font-size:15px;margin:0}.enq-status.ok{color:var(--volt);font-weight:800}.enq-status.err{color:var(--magenta);font-weight:800}.prop button:disabled{opacity:.6;cursor:wait}
 </style></head><body style="--sc:#F2E71D;--sfg:#0A0A0C">
-<header class="top"><a href="../" aria-label="Race Data Labs home" style="text-decoration:none"><rdl-mark variant="oneline" size="22px"></rdl-mark></a><a class="btn volt" href="#proposal" style="min-height:40px">Get a proposal</a></header>
+<header class="top"><a href="../" aria-label="Race Data Labs home" style="text-decoration:none"><rdl-mark variant="oneline" size="22px"></rdl-mark></a><a class="btn volt" href="#proposal" style="min-height:40px">Talk to us</a></header>
 <div class="intro">
   <div><p class="micro m" style="margin-bottom:18px">Wally for series · white-label</p>
   <h1 class="h">Your series.<br><span class="x" id="h1n">Your colours.</span><br>Our data.</h1></div>
@@ -80,12 +80,12 @@
 </div>
 
 <div class="prop" id="proposal">
-  <div><h2 class="h" style="font-size:clamp(28px,3.6vw,52px)">Get a proposal for <span id="pr" style="color:var(--sc)">Your Drift Series</span>.</h2>
+  <div><h2 class="h" style="font-size:clamp(28px,3.6vw,52px)">Talk to us about <span id="pr" style="color:var(--sc)">Your Drift Series</span>.</h2>
   <p style="color:#c9c8c0;margin-top:16px">Your preview settings come with the enquiry. We reply within one business day.</p>
   <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" href="../#contact">WhatsApp</a><a class="btn" href="../#contact">Book a call</a></p></div>
   <form id="propForm" action="https://api.web3forms.com/submit" method="POST">
    <input type="hidden" name="access_key" value="92ec96a3-d383-44a1-8a0f-0dd018c1d4a8">
-   <input type="hidden" name="subject" value="New series proposal request from racedatalabs.com">
+   <input type="hidden" name="subject" value="New series enquiry from racedatalabs.com">
    <input type="hidden" name="from_name" value="racedatalabs.com">
    <input type="hidden" name="preview_series_name" value="">
    <input type="hidden" name="preview_colour" value="">
@@ -96,7 +96,7 @@
    <div class="field"><label for="p-cars">Cars per event</label><input id="p-cars" type="text" name="cars_per_event" inputmode="numeric"></div>
    <div class="field full"><label for="p-bc">Broadcast?</label><select id="p-bc" name="broadcast"><option>Yes, live stream</option><option>Yes, TV</option><option>Not yet</option></select></div>
    <div class="field full"><label for="p-msg">Tell us about your series</label><textarea id="p-msg" name="message" rows="3" required></textarea></div>
-   <div class="full enq-foot"><button class="btn volt" type="submit">Request proposal</button><p class="enq-status" role="status" aria-live="polite"></p></div>
+   <div class="full enq-foot"><button class="btn volt" type="submit">Talk to us</button><p class="enq-status" role="status" aria-live="polite"></p></div>
   </form>
 </div>
 <script>
@@ -115,8 +115,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())
  const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent='Sending…';st.className='enq-status';st.textContent='';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent="Thanks. Your request is in. We'll reply within one business day.";bt.textContent='Sent';}
+  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent="Thanks. Your message is in. We'll reply within one business day.";bt.textContent='Sent';}
   else throw new Error(j.message||('HTTP '+r.status));}
- catch(err){st.className='enq-status err';st.textContent="Sorry, that didn't send ("+err.message+"). Please try again.";bt.disabled=false;bt.textContent='Request proposal';}});})();
+ catch(err){st.className='enq-status err';st.textContent="Sorry, that didn't send ("+err.message+"). Please try again.";bt.disabled=false;bt.textContent='Talk to us';}});})();
 </script>
 </body></html>
