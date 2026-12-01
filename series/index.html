@@ -44,7 +44,7 @@
 .tiers h3{font-size:24px}.tiers ul{list-style:none;display:grid;gap:8px;color:#c9c8c0;font-size:14px}
 .tiers li::before{content:"→ ";color:var(--volt)}
 .tiers .hl{outline:2px solid var(--volt);outline-offset:-2px}
-.prop{max-width:1440px;margin:auto;padding:0 var(--pad) 100px;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:start}
+.prop{max-width:1440px;margin:auto;padding:clamp(56px,7vw,100px) var(--pad) 100px;border-top:1px solid var(--line);scroll-margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:start}
 .prop form{display:grid;grid-template-columns:1fr 1fr;gap:22px}.prop .full{grid-column:1/-1}
 @media(max-width:900px){.intro,.lab,.prop,.prop form{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.judge{grid-template-columns:1fr}.judge .map{display:none}.portal{inset:6% 10%}.top .btn{display:none}}
 .enq-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.enq-status{font-size:15px;margin:0}.enq-status.ok{color:var(--volt);font-weight:800}.enq-status.err{color:var(--magenta);font-weight:800}.prop button:disabled{opacity:.6;cursor:wait}
