@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Race Data Labs | Wally for your series</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/media/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="../assets/media/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/media/icons/icon-192.png"><link rel="apple-touch-icon" href="../assets/media/icons/apple-touch-icon.png"><meta name="theme-color" content="#0A0A0C">
 <link rel="stylesheet" href="../assets/rdl.css"><script src="../assets/rdl-mark.js" defer></script>
 <style>
@@ -48,8 +48,20 @@
 .prop form{display:grid;grid-template-columns:1fr 1fr;gap:22px}.prop .full{grid-column:1/-1}
 @media(max-width:900px){.intro,.lab,.prop,.prop form{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.judge{grid-template-columns:1fr}.judge .map{display:none}.portal{inset:6% 10%}.top .btn{display:none}}
 .enq-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.enq-status{font-size:15px;margin:0}.enq-status.ok{color:var(--volt);font-weight:800}.enq-status.err{color:var(--magenta);font-weight:800}.prop button:disabled{opacity:.6;cursor:wait}
-</style></head><body style="--sc:#F2E71D;--sfg:#0A0A0C">
-<header class="top"><a href="../" aria-label="Race Data Labs home" style="text-decoration:none"><rdl-mark variant="oneline" size="22px"></rdl-mark></a><a class="btn volt" href="#proposal" style="min-height:40px">Talk to us</a></header>
+</style><link rel="alternate" hreflang="en" href="../series/"><link rel="alternate" hreflang="fr" href="../fr/series/"><link rel="alternate" hreflang="de" href="../de/series/"><link rel="alternate" hreflang="it" href="../it/series/"><link rel="alternate" hreflang="es" href="../es/series/"><link rel="alternate" hreflang="zh-Hans" href="../zh/series/"><link rel="alternate" hreflang="ja" href="../ja/series/"><link rel="alternate" hreflang="ar" href="../ar/series/"><link rel="alternate" hreflang="x-default" href="../series/"><style>
+.langsw{position:relative;margin-inline-start:18px;font:800 12px/1 var(--mono,monospace);letter-spacing:.12em}
+.langsw summary{list-style:none;cursor:pointer;border:1px solid var(--line,#333);padding:9px 11px;color:var(--paper,#F4F3EC)}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw summary::after{content:" ▾";color:var(--grey,#76767E)}
+.langsw[open] summary,.langsw summary:hover{border-color:var(--volt,#F2E71D)}
+.langmenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);background:var(--ink,#0A0A0C);border:1px solid var(--line,#333);display:grid;min-width:130px;z-index:50}
+.langmenu a{padding:11px 14px;color:var(--paper,#F4F3EC);text-decoration:none}
+.langmenu a:hover,.langmenu a[aria-current]{background:var(--volt,#F2E71D);color:var(--ink,#0A0A0C)}
+.langsw summary{white-space:nowrap}
+rdl-mark{direction:ltr;unicode-bidi:isolate}
+@media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
+</style><script>window.RDL_T={"home": {"sending": "Sending…", "sent": "Sent", "ok": "Thanks. Your enquiry is in. We'll be in touch within one business day.", "err": "Sorry, that didn't send ({error}). Please try again, or message us on WhatsApp.", "submit": "Send inquiry"}, "series": {"sending": "Sending…", "sent": "Sent", "ok": "Thanks. Your message is in. We'll reply within one business day.", "err": "Sorry, that didn't send ({error}). Please try again.", "submit": "Talk to us"}, "stop": "."}</script></head><body style="--sc:#F2E71D;--sfg:#0A0A0C">
+<header class="top"><a href="../" aria-label="Race Data Labs home" style="text-decoration:none"><rdl-mark variant="oneline" size="22px"></rdl-mark></a><a class="btn volt" href="#proposal" style="min-height:40px">Talk to us</a><details class="langsw"><summary aria-label="Language">EN</summary><div class="langmenu"><a href="../series/" hreflang="en" lang="en" aria-current="true">EN</a><a href="../fr/series/" hreflang="fr" lang="fr">FR</a><a href="../de/series/" hreflang="de" lang="de">DE</a><a href="../it/series/" hreflang="it" lang="it">IT</a><a href="../es/series/" hreflang="es" lang="es">ES</a><a href="../zh/series/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../ja/series/" hreflang="ja" lang="ja">日本語</a><a href="../ar/series/" hreflang="ar" lang="ar">العربية</a></div></details></header>
 <div class="intro">
   <div><p class="micro m" style="margin-bottom:18px">Wally for series · white-label</p>
   <h1 class="h">Your series.<br><span class="x" id="h1n">Your colours.</span><br>Our data.</h1></div>
@@ -102,21 +114,21 @@
 <script>
 const C=[['#F2E71D','#0A0A0C'],['#FF2E88','#0A0A0C'],['#2E9BFF','#0A0A0C'],['#FF5A1F','#0A0A0C'],['#22D07A','#0A0A0C'],['#F4F3EC','#0A0A0C']];
 const sw=document.getElementById('sw');
-C.forEach(([c,f],i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','Colour '+c);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{document.body.style.setProperty('--sc',c);document.body.style.setProperty('--sfg',f);[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};sw.appendChild(b)});
-const nm=document.getElementById('nm');nm.oninput=()=>{const v=nm.value||'Your Drift Series';['bn','pr'].forEach(id=>document.getElementById(id).textContent=v);document.getElementById('jn').textContent=v+' · Judge desk';document.getElementById('pn').textContent=v+' · Driver portal';document.getElementById('h1n').textContent=v+'.'};
+C.forEach(([c,f],i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label',((window.RDL_T||{}).colour||'Colour')+' '+c);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{document.body.style.setProperty('--sc',c);document.body.style.setProperty('--sfg',f);[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};sw.appendChild(b)});
+const nm=document.getElementById('nm'),$=i=>document.getElementById(i),D=$('pr').textContent,sfx=i=>{const t=$(i).textContent;return t.startsWith(D)?[ '',t.slice(D.length)]:[t.slice(0,t.lastIndexOf(D)>=0?t.lastIndexOf(D):0),t.lastIndexOf(D)>=0?t.slice(t.lastIndexOf(D)+D.length):'']},S={jn:sfx('jn'),pn:sfx('pn'),h1n:['',(window.RDL_T||{}).stop||'.']};nm.oninput=()=>{const v=nm.value||D;['bn','pr'].forEach(id=>$(id).textContent=v);for(const k in S)$(k).textContent=S[k][0]+v+S[k][1]};
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.getElementById('screen').dataset.v=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 let t=0;setInterval(()=>{t+=.1;const a=Math.round(44+10*Math.sin(t));document.getElementById('ga').textContent=a+'°';document.getElementById('gab').style.width=(a/70*100)+'%'},120);
 </script>
 <script>
-(()=>{const f=document.getElementById('propForm'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
+(()=>{const T=Object.assign({sending:'Sending…',sent:'Sent',ok:"Thanks. Your message is in. We'll reply within one business day.",err:"Sorry, that didn't send ({error}). Please try again.",submit:'Talk to us'},(window.RDL_T||{}).series);const f=document.getElementById('propForm'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
 f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;
  const pr=document.getElementById('pr');f.preview_series_name.value=pr?pr.textContent.trim():'';
  f.preview_colour.value=getComputedStyle(document.body).getPropertyValue('--sc').trim()||(pr?getComputedStyle(pr).color:'');
- const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent='Sending…';st.className='enq-status';st.textContent='';
+ const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent=T.sending;st.className='enq-status';st.textContent='';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent="Thanks. Your message is in. We'll reply within one business day.";bt.textContent='Sent';}
+  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent=T.ok;bt.textContent=T.sent;}
   else throw new Error(j.message||('HTTP '+r.status));}
- catch(err){st.className='enq-status err';st.textContent="Sorry, that didn't send ("+err.message+"). Please try again.";bt.disabled=false;bt.textContent='Talk to us';}});})();
+ catch(err){st.className='enq-status err';st.textContent=T.err.replace('{error}',err.message);bt.disabled=false;bt.textContent=T.submit;}});})();
 </script>
 </body></html>

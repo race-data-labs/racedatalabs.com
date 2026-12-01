@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Race Data Labs | Wally per la tua serie</title><link rel="icon" type="image/png" sizes="32x32" href="../../assets/media/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="../../assets/media/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="../../assets/media/icons/icon-192.png"><link rel="apple-touch-icon" href="../../assets/media/icons/apple-touch-icon.png"><meta name="theme-color" content="#0A0A0C">
+<link rel="stylesheet" href="../../assets/rdl.css"><script src="../../assets/rdl-mark.js" defer></script>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);border-bottom:1px solid var(--line)}
+.intro{max-width:1440px;margin:auto;padding:clamp(40px,6vw,80px) var(--pad) 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:var(--pad);align-items:end}
+.intro h1{font-size:clamp(36px,5.4vw,84px)}
+.intro h1 .x{color:var(--sc,#F2E71D);transition:color .3s}
+.intro p{color:#c9c8c0;font-size:17px}
+.lab{max-width:1440px;margin:auto;padding:0 var(--pad) 80px;display:grid;grid-template-columns:340px 1fr;gap:28px}
+.ctrl{border:1px solid var(--line);padding:24px;display:grid;gap:22px;align-content:start;background:var(--ink-2)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:40px;height:40px;border:2px solid transparent;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:var(--paper)}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line)}
+.seg button{background:none;border:0;color:var(--grey);font:700 12px var(--mono);letter-spacing:.1em;padding:12px 0;cursor:pointer;text-transform:uppercase;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#000}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
+.lt{position:absolute;left:4%;bottom:7%;display:flex;align-items:stretch;font-weight:800;text-transform:uppercase;transition:all .3s}
+.lt .tag{background:var(--sc);color:var(--sfg,#0A0A0C);padding:10px 16px;letter-spacing:.08em;font-size:clamp(11px,1.3vw,16px);display:flex;align-items:center}
+.lt .nm{background:rgba(10,10,12,.92);padding:10px 18px;font-size:clamp(14px,1.9vw,26px);letter-spacing:.04em}
+.lt .sc{background:rgba(10,10,12,.92);border-left:3px solid var(--sc);padding:10px 18px;font-size:clamp(14px,1.9vw,26px);color:var(--sc)}
+.bugr{position:absolute;right:3%;top:5%;text-align:right}
+.bugr .sn{background:var(--sc);color:var(--sfg);font-weight:800;padding:6px 12px;font-size:clamp(11px,1.2vw,15px);letter-spacing:.1em;text-transform:uppercase}
+.bugr .pw{font-size:clamp(9px,.9vw,11px);letter-spacing:.16em;color:#d0d0c8;margin-top:6px;text-transform:uppercase}
+.gauge{position:absolute;right:3%;bottom:7%;width:min(30%,260px);background:rgba(10,10,12,.88);padding:12px 14px}
+.gauge .r{display:flex;justify-content:space-between;font-size:clamp(9px,1vw,12px);letter-spacing:.12em;color:#b0b0a8;margin-top:6px}
+.gauge .b{height:6px;background:#26262c;margin-top:4px}.gauge .b i{display:block;height:100%;background:var(--sc);transition:width .2s}
+.judge{display:none;position:absolute;inset:6%;background:#0d0d10;border:1px solid var(--line);padding:16px;grid-template-columns:1.3fr 1fr;gap:16px}
+.judge .map{background:url(../../assets/media/vis_zone.jpg) center/cover;border:1px solid var(--line)}
+.judge .col{display:grid;gap:8px;align-content:start;font-size:13px}
+.judge .row{display:flex;justify-content:space-between;padding:10px;background:#17171c}
+.judge .row b{color:var(--sc)}
+.judge .hdr{background:var(--sc);color:var(--sfg);font-weight:800;padding:8px 10px;letter-spacing:.08em;text-transform:uppercase}
+.portal{display:none;position:absolute;inset:6% 30%;background:#0d0d10;border:1px solid var(--line);padding:14px;font-size:12px}
+.portal .hdr{background:var(--sc);color:var(--sfg);font-weight:800;padding:8px 10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.portal .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.screen[data-v=judge] .judge{display:grid}.screen[data-v=judge] .lt,.screen[data-v=judge] .gauge{display:none}
+.screen[data-v=portal] .portal{display:block}.screen[data-v=portal] .lt,.screen[data-v=portal] .gauge{display:none}
+.tiers{max-width:1440px;margin:auto;padding:clamp(60px,8vw,110px) var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.tiers>div{background:var(--ink);padding:30px;display:flex;flex-direction:column;gap:14px}
+.tiers h3{font-size:24px}.tiers ul{list-style:none;display:grid;gap:8px;color:#c9c8c0;font-size:14px}
+.tiers li::before{content:"→ ";color:var(--volt)}
+.tiers .hl{outline:2px solid var(--volt);outline-offset:-2px}
+.prop{max-width:1440px;margin:auto;padding:clamp(56px,7vw,100px) var(--pad) 100px;border-top:1px solid var(--line);scroll-margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:start}
+.prop form{display:grid;grid-template-columns:1fr 1fr;gap:22px}.prop .full{grid-column:1/-1}
+@media(max-width:900px){.intro,.lab,.prop,.prop form{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.judge{grid-template-columns:1fr}.judge .map{display:none}.portal{inset:6% 10%}.top .btn{display:none}}
+.enq-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.enq-status{font-size:15px;margin:0}.enq-status.ok{color:var(--volt);font-weight:800}.enq-status.err{color:var(--magenta);font-weight:800}.prop button:disabled{opacity:.6;cursor:wait}
+</style><link rel="alternate" hreflang="en" href="../../series/"><link rel="alternate" hreflang="fr" href="../../fr/series/"><link rel="alternate" hreflang="de" href="../../de/series/"><link rel="alternate" hreflang="it" href="../../it/series/"><link rel="alternate" hreflang="es" href="../../es/series/"><link rel="alternate" hreflang="zh-Hans" href="../../zh/series/"><link rel="alternate" hreflang="ja" href="../../ja/series/"><link rel="alternate" hreflang="ar" href="../../ar/series/"><link rel="alternate" hreflang="x-default" href="../../series/"><style>
+.langsw{position:relative;margin-inline-start:18px;font:800 12px/1 var(--mono,monospace);letter-spacing:.12em}
+.langsw summary{list-style:none;cursor:pointer;border:1px solid var(--line,#333);padding:9px 11px;color:var(--paper,#F4F3EC)}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw summary::after{content:" ▾";color:var(--grey,#76767E)}
+.langsw[open] summary,.langsw summary:hover{border-color:var(--volt,#F2E71D)}
+.langmenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);background:var(--ink,#0A0A0C);border:1px solid var(--line,#333);display:grid;min-width:130px;z-index:50}
+.langmenu a{padding:11px 14px;color:var(--paper,#F4F3EC);text-decoration:none}
+.langmenu a:hover,.langmenu a[aria-current]{background:var(--volt,#F2E71D);color:var(--ink,#0A0A0C)}
+.langsw summary{white-space:nowrap}
+rdl-mark{direction:ltr;unicode-bidi:isolate}
+@media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
+</style><style>.way+.way::before{content:"O";font-size:11px}</style><script>window.RDL_T={"home": {"sending": "Invio in corso…", "sent": "Inviato", "ok": "Grazie. Abbiamo ricevuto la tua richiesta. Ti risponderemo entro un giorno lavorativo.", "err": "Spiacenti, l'invio non è riuscito ({error}). Riprova o scrivici su WhatsApp.", "submit": "Invia richiesta"}, "series": {"sending": "Invio in corso…", "sent": "Inviato", "ok": "Grazie. Abbiamo ricevuto il tuo messaggio. Ti risponderemo entro un giorno lavorativo.", "err": "Spiacenti, l'invio non è riuscito ({error}). Riprova.", "submit": "Parliamone"}, "stop": "."}</script></head><body style="--sc:#F2E71D;--sfg:#0A0A0C">
+<header class="top"><a href="../" aria-label="Home page di Race Data Labs" style="text-decoration:none"><rdl-mark variant="oneline" size="22px"></rdl-mark></a><a class="btn volt" href="#proposal" style="min-height:40px">Parliamone</a><details class="langsw"><summary aria-label="Language">IT</summary><div class="langmenu"><a href="../../series/" hreflang="en" lang="en">EN</a><a href="../../fr/series/" hreflang="fr" lang="fr">FR</a><a href="../../de/series/" hreflang="de" lang="de">DE</a><a href="../../it/series/" hreflang="it" lang="it" aria-current="true">IT</a><a href="../../es/series/" hreflang="es" lang="es">ES</a><a href="../../zh/series/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../../ja/series/" hreflang="ja" lang="ja">日本語</a><a href="../../ar/series/" hreflang="ar" lang="ar">العربية</a></div></details></header>
+<div class="intro">
+  <div><p class="micro m" style="margin-bottom:18px">Wally per le serie · white label</p>
+  <h1 class="h">La tua serie.<br><span class="x" id="h1n">I tuoi colori.</span><br>I nostri dati.</h1></div>
+  <p>Giudizio di livello Formula DRIFT, grafiche per la diretta e portale piloti con il tuo brand. Scrivi qui sotto il nome della tua serie e guarda l'anteprima in tempo reale.</p>
+</div>
+<div class="lab">
+  <div class="ctrl">
+    <div class="field"><label>Nome della serie</label><input id="nm" value="Your Drift Series" maxlength="28"></div>
+    <div class="field"><label>Colore della serie</label><div class="sw" id="sw"></div></div>
+    <div class="field"><label>Anteprima</label><div class="seg" id="seg"><button aria-pressed="true" data-v="broadcast">Diretta</button><button data-v="judge">Giudici</button><button data-v="portal">Piloti</button></div></div>
+    <p class="micro" style="line-height:1.7">La dicitura “powered by” resta su ogni output. Il punteggio si basa sempre su UDSM, configurato sul tuo regolamento.</p>
+    <a class="btn volt" href="#proposal">Lo voglio per la mia serie →</a>
+  </div>
+  <div class="screen" id="screen" data-v="broadcast">
+    <video src="../../assets/media/vis_tandem.mp4" poster="../../assets/media/vis_tandem.jpg" autoplay muted loop playsinline></video>
+    <div class="bugr"><div class="sn" id="bn">La tua serie drift</div><div class="pw">Dati powered by Race Data Labs</div></div>
+    <div class="lt"><span class="tag">Qualifiche · Run 2</span><span class="nm">Pilota 27</span><span class="sc">88.4</span></div>
+    <div class="gauge"><div class="r"><span>ANGOLO</span><span id="ga">47°</span></div><div class="b"><i id="gab" style="width:67%"></i></div><div class="r"><span>LINEA</span><span>36/40</span></div><div class="b"><i style="width:90%"></i></div><div class="r"><span>STILE (GIUDICI)</span><span>16/20</span></div><div class="b"><i style="width:80%"></i></div></div>
+    <div class="judge"><div class="map"></div><div class="col"><div class="hdr" id="jn">La tua serie drift · Postazione giudici</div><div class="row"><span>Clip zona 1</span><b>9.2 / 10</b></div><div class="row"><span>Clip zona 2</span><b>8.7 / 10</b></div><div class="row"><span>Angolo medio</span><b>46.8°</b></div><div class="row"><span>Fuori tracciato</span><b>Nessuno</b></div><div class="row"><span>Stile (tu)</span><b>— / 20</b></div></div></div>
+    <div class="portal"><div class="hdr" id="pn">La tua serie drift · Portale piloti</div><div class="row"><span>Run 1</span><span>84.1</span></div><div class="row"><span>Run 2</span><span>88.4</span></div><div class="row"><span>Zona migliore</span><span>Z2</span></div><div class="row"><span>Replay 3D</span><span>▶</span></div></div>
+  </div>
+</div>
+
+<div class="tiers">
+  <div><span class="micro m">Evento</span><h3 class="h">Evento singolo</h3><ul><li>Kit, staff e mappatura in loco</li><li>Postazione giudici + replay 3D</li><li>Export dei risultati</li></ul><span class="micro" style="margin-top:auto">Provalo prima di un'intera stagione</span></div>
+  <div class="hl"><span class="micro m">Stagione</span><h3 class="h">La tua serie, il tuo brand</h3><ul><li>Tutto il pacchetto Evento, a ogni round</li><li>Grafiche per la diretta nei tuoi colori</li><li>Portale piloti nei tuoi colori</li><li>UDSM adattato al tuo regolamento</li></ul><span class="micro" style="margin-top:auto">La più scelta dalle serie</span></div>
+  <div><span class="micro m">Network</span><h3 class="h">Federazione e serie propedeutiche</h3><ul><li>Un unico standard per pro e pro-am</li><li>Operatori con licenza, formati da noi</li><li>Dati tra serie diverse per tutta la stagione</li></ul><span class="micro" style="margin-top:auto">Per federazioni e promoter</span></div>
+</div>
+
+<div class="prop" id="proposal">
+  <div><h2 class="h" style="font-size:clamp(28px,3.6vw,52px)">Parliamo di <span id="pr" style="color:var(--sc)">La tua serie drift</span>.</h2>
+  <p style="color:#c9c8c0;margin-top:16px">Le impostazioni dell'anteprima arrivano insieme alla richiesta. Rispondiamo entro un giorno lavorativo.</p>
+  <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" href="../#contact">WhatsApp</a><a class="btn" href="../#contact">Prenota una call</a></p></div>
+  <form id="propForm" action="https://api.web3forms.com/submit" method="POST">
+   <input type="hidden" name="access_key" value="92ec96a3-d383-44a1-8a0f-0dd018c1d4a8">
+   <input type="hidden" name="subject" value="New series enquiry from racedatalabs.com [IT]">
+   <input type="hidden" name="from_name" value="racedatalabs.com">
+   <input type="hidden" name="preview_series_name" value="">
+   <input type="hidden" name="preview_colour" value="">
+   <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+   <div class="field"><label for="p-name">Nome</label><input id="p-name" type="text" name="name" autocomplete="name" required></div>
+   <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" name="email" autocomplete="email" required></div>
+   <div class="field"><label for="p-rounds">Round per stagione</label><input id="p-rounds" type="text" name="rounds_per_season" inputmode="numeric"></div>
+   <div class="field"><label for="p-cars">Auto per evento</label><input id="p-cars" type="text" name="cars_per_event" inputmode="numeric"></div>
+   <div class="field full"><label for="p-bc">Diretta?</label><select id="p-bc" name="broadcast"><option>Sì, live streaming</option><option>Sì, TV</option><option>Non ancora</option></select></div>
+   <div class="field full"><label for="p-msg">Raccontaci la tua serie</label><textarea id="p-msg" name="message" rows="3" required></textarea></div>
+   <div class="full enq-foot"><button class="btn volt" type="submit">Parliamone</button><p class="enq-status" role="status" aria-live="polite"></p></div>
+  </form>
+</div>
+<script>
+const C=[['#F2E71D','#0A0A0C'],['#FF2E88','#0A0A0C'],['#2E9BFF','#0A0A0C'],['#FF5A1F','#0A0A0C'],['#22D07A','#0A0A0C'],['#F4F3EC','#0A0A0C']];
+const sw=document.getElementById('sw');
+C.forEach(([c,f],i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label',((window.RDL_T||{}).colour||'Colour')+' '+c);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{document.body.style.setProperty('--sc',c);document.body.style.setProperty('--sfg',f);[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};sw.appendChild(b)});
+const nm=document.getElementById('nm'),$=i=>document.getElementById(i),D=$('pr').textContent,sfx=i=>{const t=$(i).textContent;return t.startsWith(D)?[ '',t.slice(D.length)]:[t.slice(0,t.lastIndexOf(D)>=0?t.lastIndexOf(D):0),t.lastIndexOf(D)>=0?t.slice(t.lastIndexOf(D)+D.length):'']},S={jn:sfx('jn'),pn:sfx('pn'),h1n:['',(window.RDL_T||{}).stop||'.']};nm.oninput=()=>{const v=nm.value||D;['bn','pr'].forEach(id=>$(id).textContent=v);for(const k in S)$(k).textContent=S[k][0]+v+S[k][1]};
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.getElementById('screen').dataset.v=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let t=0;setInterval(()=>{t+=.1;const a=Math.round(44+10*Math.sin(t));document.getElementById('ga').textContent=a+'°';document.getElementById('gab').style.width=(a/70*100)+'%'},120);
+</script>
+<script>
+(()=>{const T=Object.assign({sending:'Sending…',sent:'Sent',ok:"Thanks. Your message is in. We'll reply within one business day.",err:"Sorry, that didn't send ({error}). Please try again.",submit:'Talk to us'},(window.RDL_T||{}).series);const f=document.getElementById('propForm'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;
+ const pr=document.getElementById('pr');f.preview_series_name.value=pr?pr.textContent.trim():'';
+ f.preview_colour.value=getComputedStyle(document.body).getPropertyValue('--sc').trim()||(pr?getComputedStyle(pr).color:'');
+ const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent=T.sending;st.className='enq-status';st.textContent='';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent=T.ok;bt.textContent=T.sent;}
+  else throw new Error(j.message||('HTTP '+r.status));}
+ catch(err){st.className='enq-status err';st.textContent=T.err.replace('{error}',err.message);bt.disabled=false;bt.textContent=T.submit;}});})();
+</script>
+</body></html>

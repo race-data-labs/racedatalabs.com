@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Race Data Labs | Wally 飘移评分、遥测与实时数据</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/media/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="../assets/media/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/media/icons/icon-192.png"><link rel="apple-touch-icon" href="../assets/media/icons/apple-touch-icon.png"><meta name="theme-color" content="#0A0A0C"><meta name="description" content="Race Data Labs 打造 Wally：程序化飘移评分、遥测、直播图形包装与 3D 回放，深受 16 个国家的锦标赛信赖。">
+<link rel="stylesheet" href="../assets/rdl.css"><script src="../assets/rdl-mark.js" defer></script>
+<style>
+nav.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--pad);background:rgba(10,10,12,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .links{display:flex;gap:26px}
+nav.top .links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
+nav.top .links a:hover{color:var(--paper)}
+.hero{position:relative;min-height:calc(100vh - 69px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .l{padding:clamp(40px,6vw,90px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,5.6vw,90px)}
+.hero h1 .s{color:var(--grey);position:relative;white-space:nowrap}
+.hero h1 .s::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:.13em;background:var(--magenta)}
+.hero h1 b{background:var(--volt);color:var(--ink);padding:0 .1em;font-weight:800}
+.hero p.sub{color:#c9c8c0;margin:26px 0 32px;max-width:48ch;font-size:17px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .r{position:relative;border-left:1px solid var(--line)}
+.hero .r video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.75)}
+.hero .r .tag{position:absolute;left:18px;bottom:18px;background:var(--ink);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hero .r .tag b{color:var(--volt)}
+.proof{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.proof div{padding:26px 22px;border-right:1px solid var(--line)}
+.proof div:last-child{border:0}
+.proof b{display:block;font-size:clamp(28px,3.2vw,50px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.proof div:first-child b,.proof div:nth-child(2) b{color:var(--volt)}
+.proof span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ticker .t{display:inline-block;animation:tk 45s linear infinite;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.ticker .t span{margin-right:52px}
+.ticker.logos{padding:22px 0}.ticker.logos .t{display:inline-flex;align-items:center}.ticker.logos .t span{display:inline-flex;align-items:center;height:56px;margin-right:64px}.ticker.logos img{max-height:52px;max-width:170px;width:auto;opacity:.92}.ticker b{color:var(--volt);margin-right:10px}
+@keyframes tk{to{transform:translateX(-50%)}}
+section{max-width:1440px;margin:auto;padding:clamp(70px,10vw,130px) var(--pad)}
+.k{display:flex;gap:14px;align-items:baseline;margin-bottom:24px}.k .n{color:var(--volt);font-weight:800}
+h2.h{font-size:clamp(30px,4.4vw,66px);max-width:20ch}
+.rules{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--pad);align-items:start}
+.rules p.lead{color:#c9c8c0;font-size:17px;margin-top:24px;max-width:46ch}
+.rules p.lead.strong{color:var(--volt);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-top:16px}
+.docs{display:grid;gap:2px;background:var(--line)}
+.docs .d{background:var(--ink);padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+.docs .d b{text-transform:uppercase;letter-spacing:.05em}
+.docs .d .st{font-size:11px;letter-spacing:.14em;color:var(--volt);align-self:center;border:1px solid var(--volt);padding:4px 8px}
+.docs .d .q{grid-column:1/-1;color:#a9a8a0;font-size:14px}
+.comps{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.comps li{border-bottom:1px solid var(--line)}
+.comps summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px 110px 1fr 190px 90px 24px;gap:18px;align-items:center;padding:10px 0;transition:background .2s}
+.comps summary::-webkit-details-marker{display:none}
+.comps summary:hover,.comps details[open] summary{background:var(--ink-2)}
+.comps summary:focus-visible{outline:2px solid var(--volt);outline-offset:-2px}
+.comps .rk{font-weight:800;color:var(--grey);font-size:13px;padding-left:6px}
+.comps .lg{height:38px;display:flex;align-items:center}
+.comps .lg img{max-height:34px;max-width:100px;width:auto;height:auto;object-fit:contain}
+.comps .lg.sq img{max-height:38px;max-width:38px}
+.comps .lg.ph img{max-height:30px}
+.comps .nm{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(14px,1.25vw,18px);line-height:1.2;font-weight:800}
+.comps li:nth-child(-n+3) .rk{color:var(--volt)}
+.comps li:nth-child(1) .nm{background:var(--volt);color:var(--ink);padding:0 .2em;justify-self:start}
+.comps .cty{font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.comps .fl{display:inline-flex;gap:3px;flex:none}
+.comps .fl img{width:22px;height:16px;object-fit:cover;border:1px solid rgba(244,243,236,.18)}
+.comps .fl.multi img{width:13px;height:10px}
+.comps .yr{font-size:13px;color:var(--paper);font-weight:800;font-variant-numeric:tabular-nums}
+.comps .pl{width:14px;height:14px;position:relative;justify-self:end;margin-right:6px}
+.comps .pl::before,.comps .pl::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--grey);transition:transform .2s}
+.comps .pl::after{transform:rotate(90deg)}
+.comps details[open] .pl::after{transform:rotate(0)}
+.comps summary:hover .pl::before,.comps summary:hover .pl::after{background:var(--volt)}
+.comps .ds{padding:4px 6px 16px calc(40px + 110px + 36px);background:var(--ink-2)}
+.comps .ds .micro{color:var(--grey)}
+.comps .ds p{font-size:14px;color:#c9c8c0;margin-top:6px;max-width:60ch}
+.mapwrap{position:relative;border-block:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#131318,var(--ink) 70%)}
+.mapwrap canvas{display:block;width:100%;height:min(70vh,640px)}
+.mapwrap .ov{position:absolute;left:var(--pad);top:clamp(30px,5vw,60px);max-width:520px;pointer-events:none}
+.mapwrap .ov h2{font-size:clamp(28px,3.8vw,56px)}
+.mapwrap .stat{position:absolute;right:var(--pad);bottom:28px;text-align:right}
+.mapwrap .stat b{font-size:clamp(40px,6vw,96px);font-weight:800;color:var(--volt);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.mapwrap .now{position:absolute;left:var(--pad);bottom:28px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.mapwrap .now i{font-style:normal;color:var(--magenta)}
+@media(min-width:961px){.mapwrap .ov{top:auto;bottom:196px}.mapwrap .stat{right:auto;left:var(--pad);text-align:left;bottom:62px}}
+.wins{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:2px;background:var(--line);margin-top:46px}
+.win{background:var(--ink);padding:30px;min-height:230px;display:flex;flex-direction:column;gap:12px}
+.win h3{font-size:22px}
+.win p{color:#bdbcb4;font-size:15px}
+.win.big{grid-row:span 2;background:linear-gradient(0deg,rgba(10,10,12,.96) 35%,rgba(10,10,12,.35)),url(../assets/media/vis_red.jpg) center/cover}
+.win.big h3{font-size:clamp(26px,2.6vw,38px)}
+.win.big ul{list-style:none;display:grid;gap:10px;margin-top:6px}
+.win.big li{padding-left:22px;position:relative}.win.big li::before{content:"■";position:absolute;left:0;color:var(--volt);font-size:12px;top:3px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:50px var(--pad)}.quotes .q2{grid-column:1/-1;max-width:70ch}
+.zero{border-block:1px solid var(--line);padding:40px 0;display:grid;gap:12px}.zero .zb{font-size:clamp(30px,4.6vw,72px);font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;max-width:22ch}.zero .zb b{background:var(--volt);color:var(--ink);padding:0 .12em}
+.quotes blockquote{font-size:clamp(20px,2.1vw,30px);font-weight:700;line-height:1.35}
+.quotes blockquote::before{content:"// ";color:var(--volt)}
+.quotes cite{display:block;margin-top:18px;font-style:normal}
+.watch{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid var(--line);align-items:stretch}
+.wv{background:#000;border-right:1px solid var(--line);display:flex}
+.wv .yt{aspect-ratio:auto;min-height:100%;height:auto}
+.wv .yt img{position:absolute;inset:0}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .2s}
+.yt:hover img{opacity:1}
+.yt .play{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);background:var(--volt);display:grid;place-items:center}
+.yt .play svg{width:40px;height:40px;fill:var(--ink)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wt{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
+.wt h2{font-size:clamp(28px,3vw,46px);margin-top:12px}
+.wt p:not(.micro){color:#c9c8c0;margin-top:16px;font-size:16px}
+.wt blockquote{margin-top:22px;border-left:4px solid var(--magenta);padding-left:16px;font-weight:800;font-size:17px;color:var(--paper)}
+.wt cite{display:block;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:8px}
+.upt{border-block:1px solid var(--line);background:radial-gradient(ellipse at 20% 0%,#16160f,var(--ink) 65%);padding-block:clamp(60px,9vw,130px)}
+.upt-n{display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px);flex-wrap:wrap;margin-top:14px}
+.upt-n b{font-size:clamp(84px,17vw,260px);font-weight:800;line-height:.82;color:var(--volt);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.upt-n b i{font-style:normal;font-size:.5em;letter-spacing:0}
+.upt-n span{font-size:clamp(20px,2.6vw,40px);font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding-bottom:.4em}
+.upt-bar{position:relative;height:10px;background:var(--magenta);margin-top:clamp(22px,3vw,36px);max-width:1100px}
+.upt-bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--volt);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.upt.on .upt-bar span{width:99.91%}
+.upt h2{font-size:clamp(28px,4.4vw,68px);margin-top:clamp(24px,3vw,40px)}.upt .nw{white-space:nowrap}
+.upt-p{color:#c9c8c0;margin-top:16px;font-size:17px;max-width:52ch}
+.been{margin-top:clamp(44px,6vw,80px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.been h3{font-size:clamp(22px,2.6vw,38px);max-width:44ch;line-height:1.15}
+.been h3 em{font-style:normal;color:var(--volt)}
+.been .tags{margin-top:18px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.been .tags i{font-style:normal;color:var(--magenta);margin:0 8px}
+.venues{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.venues li{border:1px solid var(--line);padding:7px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9c8c0}
+.offers{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.off{grid-column:span 2;background:var(--ink);display:flex;flex-direction:column}
+.off.wide{grid-column:span 3}
+.offv{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.offv video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.16)}
+.offv .tag{position:absolute;top:10px;right:10px;background:rgba(10,10,12,.8);border:1px solid rgba(244,243,236,.25);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;color:var(--grey)}
+.offt{padding:clamp(18px,2vw,28px)}
+.offt .n{color:var(--volt);font-weight:800;font-size:13px;margin-right:12px}
+.offt h3{font-size:clamp(20px,1.9vw,28px);margin-top:10px}
+.offt p{color:#c9c8c0;margin-top:10px;font-size:15px}
+.slop{display:grid;grid-template-columns:.8fr 1.2fr;border:1px solid var(--line);align-items:stretch}
+.slop-img{background:var(--ink-2);display:grid;place-items:center;padding:clamp(20px,3vw,40px);border-right:1px solid var(--line)}
+.slop-img img{width:100%;max-width:460px}
+.slopfig{position:relative;margin:0;width:100%;max-width:460px;background:#000;border:1px solid var(--line);overflow:hidden}
+.slopfig img{width:100%;display:block}
+.slopfig .badge{z-index:2;position:absolute;top:14px;left:14px;background:var(--ink);border:1px solid rgba(244,243,236,.3);padding:6px 10px;font-weight:800;font-size:12px;letter-spacing:.14em}
+.slopfig figcaption{z-index:2;position:absolute;left:0;right:0;bottom:0;background:rgba(10,10,12,.88);padding:12px 14px;font-size:13px;color:#9a9aa2;line-height:1.4}
+.slopfig .x{position:absolute;z-index:1;left:8%;right:8%;top:10%;bottom:16%;width:84%;height:74%}
+.slopfig .x line{stroke:#FF2E88;stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-width:16px;stroke-linecap:square}
+.slop-txt{padding:clamp(26px,4vw,54px)}
+.slop-txt h2{font-size:clamp(40px,6vw,96px)}
+.slop-txt p{color:#c9c8c0;margin-top:18px;max-width:52ch}
+.slop-txt .proc{color:var(--paper);font-size:clamp(17px,1.5vw,21px);border-left:4px solid var(--volt);padding-left:16px;margin-top:22px}
+.slop-txt .proc b{color:var(--volt);text-transform:uppercase;letter-spacing:.04em}
+.slop-txt ul{list-style:none;margin-top:26px}
+.slop-txt li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.slop-txt li span{color:var(--volt);font-weight:800;letter-spacing:.1em;font-size:12px;white-space:nowrap}
+.slop-txt li span.no{color:var(--magenta)}
+.noai{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.noai>div{padding:clamp(26px,4vw,54px)}
+.noai>div+div{border-left:1px solid var(--line);background:var(--ink-2)}
+.noai ul{list-style:none;margin-top:24px;display:grid;gap:0}
+.noai li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
+.noai li span{color:var(--volt);font-weight:800;letter-spacing:.1em;font-size:12px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);margin-top:46px}
+.step{background:var(--ink);padding:26px;min-height:220px}
+.step .n{font-size:46px;font-weight:800;color:var(--volt);line-height:1}
+.step h3{font-size:18px;margin:16px 0 8px}.step p{color:#bdbcb4;font-size:14px}
+.odm{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;border:1px solid var(--volt);padding:clamp(26px,4vw,56px);background:linear-gradient(120deg,rgba(242,231,29,.08),transparent 55%)}
+.pick{color:#c9c8c0;font-size:17px;margin-top:18px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);margin-top:34px;position:relative}
+.way+.way::before{content:"OR";position:absolute;left:-19px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;background:var(--ink);border:1px solid var(--line);font:800 11px/1 var(--mono);letter-spacing:.08em;color:var(--grey);z-index:2}
+.way:hover::before,.way[aria-expanded=true]::before{color:var(--grey);background:var(--ink)}
+.way{all:unset;box-sizing:border-box;cursor:pointer;background:var(--ink);padding:32px;min-height:300px;display:flex;flex-direction:column;gap:14px;position:relative;transition:background .2s}
+.way:hover,.way:focus-visible,.way[aria-expanded=true]{background:var(--volt);color:var(--ink)}
+.way:focus-visible{outline:2px solid var(--magenta);outline-offset:-2px}
+.way .wn{font-size:12px;letter-spacing:.14em;color:var(--grey)}
+.way:hover .wn,.way[aria-expanded=true] .wn,.way:hover p,.way[aria-expanded=true] p{color:var(--ink)}
+.way .wi{font-size:30px;line-height:30px;height:30px;display:flex;align-items:center}
+.way .wa-dot::before{content:"";width:22px;height:22px;border-radius:50%;background:#25D366}
+.way b{font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(22px,2.2vw,32px);line-height:1.1}
+.way p{color:#bdbcb4;font-size:15px;font-family:var(--mono)}
+.way .go{margin-top:auto;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.enq{display:grid;grid-template-columns:1fr 1fr;gap:24px 22px;border:1px solid var(--volt);border-top:0;padding:clamp(24px,4vw,48px)}
+.enq-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.enq-status{font-size:15px;margin:0}
+.enq-status.ok{color:var(--volt);font-weight:800}
+.enq-status.err{color:var(--magenta);font-weight:800}
+.enq button:disabled{opacity:.6;cursor:wait}
+.enq[hidden]{display:none}.enq .full{grid-column:1/-1}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--pad)}
+.contact form{display:grid;grid-template-columns:1fr 1fr;gap:24px 22px}.contact .full{grid-column:1/-1}
+.ch{display:grid;margin-top:28px}
+.ch a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.ch a span{color:var(--grey);font-weight:500;font-size:12px}.ch a:hover{color:var(--volt)}
+footer{padding:36px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:960px){
+ .watch{grid-template-columns:1fr}.wv .yt{aspect-ratio:16/9}.wv{border-right:0;border-bottom:1px solid var(--line)}
+ .offers{grid-template-columns:1fr}.off,.off.wide{grid-column:auto}
+ nav.top .links{display:none}nav.top .btn{min-height:38px;padding:0 12px;font-size:11px}
+ .hero{grid-template-columns:1fr}.hero .r{min-height:300px;border:0;border-top:1px solid var(--line)}
+ .proof{grid-template-columns:1fr 1fr}.proof div{border-bottom:1px solid var(--line)}.proof div:last-child{grid-column:1/-1}
+ .slop{grid-template-columns:1fr}.slop-img{border-right:0;border-bottom:1px solid var(--line)}
+ .rules,.quotes,.noai,.contact,.contact form,.odm,.ways,.enq{grid-template-columns:1fr}.way{min-height:0}.way+.way::before{left:50%;top:-19px;transform:translateX(-50%)}.noai>div+div{border-left:0;border-top:1px solid var(--line)}
+ .wins{grid-template-columns:1fr}.win.big{grid-row:auto}.steps{grid-template-columns:1fr 1fr}
+ .comps summary{grid-template-columns:52px 1fr auto 18px;gap:4px 12px;padding:10px 0}.comps .rk{display:none}.comps .lg{grid-column:1;grid-row:1/3;height:34px;justify-content:center}.comps .lg img{max-width:52px;max-height:30px}.comps .lg.sq img{max-height:34px;max-width:34px}.comps .nm{grid-column:2;grid-row:1;font-size:14px}.comps .cty{grid-column:2;grid-row:2;font-size:11px}.comps .yr{grid-column:3;grid-row:1/3}.comps .pl{grid-column:4;grid-row:1/3}.comps .ds{padding:4px 6px 14px 70px}
+ .mapwrap canvas{height:460px}.mapwrap .ov{max-width:80%}.mapwrap .now{bottom:14px;font-size:11px}.mapwrap .stat{bottom:44px}
+}
+</style><link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="fr" href="../fr/"><link rel="alternate" hreflang="de" href="../de/"><link rel="alternate" hreflang="it" href="../it/"><link rel="alternate" hreflang="es" href="../es/"><link rel="alternate" hreflang="zh-Hans" href="../zh/"><link rel="alternate" hreflang="ja" href="../ja/"><link rel="alternate" hreflang="ar" href="../ar/"><link rel="alternate" hreflang="x-default" href="../"><style>
+.langsw{position:relative;margin-inline-start:18px;font:800 12px/1 var(--mono,monospace);letter-spacing:.12em}
+.langsw summary{list-style:none;cursor:pointer;border:1px solid var(--line,#333);padding:9px 11px;color:var(--paper,#F4F3EC)}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw summary::after{content:" ▾";color:var(--grey,#76767E)}
+.langsw[open] summary,.langsw summary:hover{border-color:var(--volt,#F2E71D)}
+.langmenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);background:var(--ink,#0A0A0C);border:1px solid var(--line,#333);display:grid;min-width:130px;z-index:50}
+.langmenu a{padding:11px 14px;color:var(--paper,#F4F3EC);text-decoration:none}
+.langmenu a:hover,.langmenu a[aria-current]{background:var(--volt,#F2E71D);color:var(--ink,#0A0A0C)}
+.langsw summary{white-space:nowrap}
+rdl-mark{direction:ltr;unicode-bidi:isolate}
+@media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;800&display=swap"><style>:root{--mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace}body,input,textarea,select,button{font-family:var(--mono)}.h,h1,h2,h3{letter-spacing:0!important;line-height:1.25}</style><style>.way+.way::before{content:"或";font-size:11px}</style><script>window.RDL_T={"home": {"sending": "发送中……", "sent": "已发送", "ok": "谢谢，您的咨询已收到。我们会在一个工作日内与您联系。", "err": "抱歉，发送失败（{error}）。请重试，或通过 WhatsApp 联系我们。", "submit": "发送咨询"}, "series": {"sending": "发送中……", "sent": "已发送", "ok": "谢谢，您的留言已收到。我们会在一个工作日内回复。", "err": "抱歉，发送失败（{error}）。请重试。", "submit": "和我们聊聊"}, "stop": "。"}</script></head><body>
+<nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
+ <div class="links"><a href="#comps">合作赛事</a><a href="#watch">视频</a><a href="#offer">服务内容</a><a href="#wins">您的收获</a><a href="#fit">合作流程</a><a href="#series">系列赛方案</a><a href="#contact">联系我们</a></div>
+ <a class="btn volt" href="#contact">和我们聊聊</a><details class="langsw"><summary aria-label="Language">中文</summary><div class="langmenu"><a href="../" hreflang="en" lang="en">EN</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
+
+<header class="hero">
+ <div class="l">
+  <p class="micro m" style="margin-bottom:24px">飘移裁判与赛事数据</p>
+  <h1 class="h"><span class="s">靠猜。</span><br><b>靠实证。</b></h1>
+  <p class="sub">16 个国家的 12 项锦标赛信赖 Race Data Labs，成绩判得准。不靠猜，不画饼，成绩里没有 AI。</p>
+  <div class="ctas"><a class="btn volt" href="#contact">把 Wally 带进您的赛事</a><a class="btn wa" href="#contact">WhatsApp 联系 RDL</a></div>
+ </div>
+ <div class="r"><video src="../assets/media/vis_chase.mp4" poster="../assets/media/vis_chase.jpg" autoplay muted loop playsinline></video><span class="tag"><b>■</b>追走回放 · Wally 3D</span></div>
+</header>
+
+<div class="proof" aria-label="实证">
+ <div><b data-to="16">16</b><span>国家</span></div>
+ <div><b data-to="12">12</b><span>锦标赛</span></div>
+ <div><b data-to="70" data-suf="+">70+</b><span>赛事</span></div>
+ <div><b data-to="10000" data-suf="+">10,000+</b><span>采集跑动数</span></div>
+ <div><b>99.91%</b><span>可用率</span></div>
+</div>
+<div class="ticker logos" aria-label="使用 Wally 的锦标赛"><div class="t"><span><img src="../assets/media/logos/formula-drift.svg" alt=""></span><span><img src="../assets/media/logos/drift-masters.svg" alt=""></span><span><img src="../assets/media/logos/drift-france.png" alt=""></span><span><img src="../assets/media/logos/royal-drift-series.png" alt=""></span><span><img src="../assets/media/logos/liwa.svg" alt=""></span><span><img src="../assets/media/logos/fd-southeast-asia.jpg" alt=""></span><span><img src="../assets/media/logos/klutch-kickers.png" alt=""></span><span><img src="../assets/media/logos/vicdrift.png" alt=""></span><span><img src="../assets/media/logos/keep-it-reet.png" alt=""></span><span><img src="../assets/media/logos/oidc.jpg" alt=""></span><span><img src="../assets/media/logos/cads.jpg" alt=""></span><span><img src="../assets/media/logos/vermo-drift.jpg" alt=""></span><span><img src="../assets/media/logos/eastern-drift-championship.jpg" alt=""></span><span><img src="../assets/media/logos/formula-drift.svg" alt=""></span><span><img src="../assets/media/logos/drift-masters.svg" alt=""></span><span><img src="../assets/media/logos/drift-france.png" alt=""></span><span><img src="../assets/media/logos/royal-drift-series.png" alt=""></span><span><img src="../assets/media/logos/liwa.svg" alt=""></span><span><img src="../assets/media/logos/fd-southeast-asia.jpg" alt=""></span><span><img src="../assets/media/logos/klutch-kickers.png" alt=""></span><span><img src="../assets/media/logos/vicdrift.png" alt=""></span><span><img src="../assets/media/logos/keep-it-reet.png" alt=""></span><span><img src="../assets/media/logos/oidc.jpg" alt=""></span><span><img src="../assets/media/logos/cads.jpg" alt=""></span><span><img src="../assets/media/logos/vermo-drift.jpg" alt=""></span><span><img src="../assets/media/logos/eastern-drift-championship.jpg" alt=""></span></div></div>
+
+<section id="trust">
+ <div class="rules">
+  <div><div class="k"><span class="n">01</span><span class="micro">权威</span></div>
+   <h2 class="h">我们不抄规程。我们写规程。</h2>
+   <p class="lead">别人照搬的规则与规程，出自我们之手。它们源于我们与全球精英车手、车队、裁判和赛事方的深度合作。</p>
+   <p class="lead strong">经验与成果，无可复制。</p></div>
+  <div class="docs">
+   <div class="d"><b>Formula DRIFT · 2026 裁判规程</b><span class="st">现行有效</span><span class="q">PRO 排位赛的线路与角度由 UDSM 和 Race Data Labs 技术评分，风格分仍由裁判打。</span></div>
+   <div class="d"><b>Royal Drift Series · 裁判规程</b><span class="st">现行有效</span><span class="q">Wally 写入规程，成为该系列赛的飘移评判辅助系统。</span></div>
+   <div class="d"><b>Championnat de France de Drift · 2026</b><span class="st">续约</span><span class="q">排位赛回归，由 Wally 评分。</span></div>
+   <div class="d"><b>UDSM v1 · Universal Drift Scoring Method</b><span class="st">已发布</span><span class="q">通用飘移评分方法，由 Race Data Labs 与一线飘移裁判共同编写。</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="comps" style="padding-top:0">
+ <div class="k"><span class="n">02</span><span class="micro">合作过的锦标赛</span></div>
+ <h2 class="h">从飘移的世界舞台，到家门口的赛道。</h2>
+ <ol class="comps">
+  <li><details><summary><span class="rk">01</span><span class="lg"><img src="../assets/media/logos/formula-drift.svg" alt="Formula DRIFT PRO 标志" loading="lazy"></span><b class="nm">Formula DRIFT PRO</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">职业锦标赛</span><p>PRO 排位赛由 UDSM 评分，数据直接上直播。</p></div></details></li>
+  <li><details><summary><span class="rk">02</span><span class="lg"><img src="../assets/media/logos/formula-drift-prospec.svg" alt="Formula DRIFT PRO SPEC 标志" loading="lazy"></span><b class="nm">Formula DRIFT PRO SPEC</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">职业锦标赛</span><p>为 FD PRO SPEC 组别提供排位赛数据与裁判工具。</p></div></details></li>
+  <li><details><summary><span class="rk">03</span><span class="lg"><img src="../assets/media/logos/drift-masters.svg" alt="Drift Masters 标志" loading="lazy"></span><b class="nm">Drift Masters</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/eu.svg" alt=""></span>欧洲</span><span class="yr">2024–25</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">欧洲锦标赛</span><p>全赛季裁判工具，覆盖 6 个国家。</p></div></details></li>
+  <li><details><summary><span class="rk">04</span><span class="lg sq"><img src="../assets/media/logos/royal-drift-series.png" alt="Royal Drift Series 标志" loading="lazy"></span><b class="nm">Royal Drift Series</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/cn.svg" alt=""></span>中国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">国际系列赛</span><p>写入裁判规程。奖金池 100 万美元的系列赛。</p></div></details></li>
+  <li><details><summary><span class="rk">05</span><span class="lg sq"><img src="../assets/media/logos/fd-southeast-asia.jpg" alt="FD Southeast Asia 标志" loading="lazy"></span><b class="nm">FD Southeast Asia</b><span class="cty"><span class="fl multi" aria-hidden="true"><img src="../assets/media/flags/ph.svg" alt=""><img src="../assets/media/flags/id.svg" alt=""><img src="../assets/media/flags/th.svg" alt=""><img src="../assets/media/flags/my.svg" alt=""></span>东南亚</span><span class="yr">2026</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">国际系列赛</span><p>UDSM 自动化排位赛，另配 RDL 裁判组。</p></div></details></li>
+  <li><details><summary><span class="rk">06</span><span class="lg"><img src="../assets/media/logos/drift-france.png" alt="Championnat de France de Drift 标志" loading="lazy"></span><b class="nm">Championnat de France de Drift</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/fr.svg" alt=""></span>法国</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛 · FFSA</span><p>排位赛 100% 自动评分，覆盖 PRO 与 ELITE 组别。</p></div></details></li>
+  <li><details><summary><span class="rk">07</span><span class="lg sq"><img src="../assets/media/logos/oidc.jpg" alt="Oman International Drift Championship 标志" loading="lazy"></span><b class="nm">Oman International Drift Championship</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/om.svg" alt=""></span>阿曼</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛</span><p>每一站都在，与阿曼汽车协会携手。</p></div></details></li>
+  <li><details><summary><span class="rk">08</span><span class="lg"><img src="../assets/media/logos/liwa.svg" alt="LIWA International Festival 标志" loading="lazy"></span><b class="nm">LIWA International Festival</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/ae.svg" alt=""></span>阿联酋</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">嘉年华</span><p>阿布扎比的沙漠赛车嘉年华。</p></div></details></li>
+  <li><details><summary><span class="rk">09</span><span class="lg"><img src="../assets/media/logos/klutch-kickers.png" alt="Klutch Kickers $100K Drift Series 标志" loading="lazy"></span><b class="nm">Klutch Kickers $100K Drift Series</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">Pro-Am 系列赛</span><p>阿拉巴马州，共五站。</p></div></details></li>
+  <li><details><summary><span class="rk">10</span><span class="lg sq"><img src="../assets/media/logos/cads.jpg" alt="CADS 标志" loading="lazy"></span><b class="nm">CADS</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/kz.svg" alt=""></span>哈萨克斯坦</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛</span><p>中亚飘移锦标赛。</p></div></details></li>
+  <li><details><summary><span class="rk">11</span><span class="lg ph"><img src="../assets/media/logos/vermo-drift.jpg" alt="Vermo Drift 标志" loading="lazy"></span><b class="nm">Vermo Drift</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/fi.svg" alt=""></span>芬兰</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国系列赛</span><p>裁判辅助，外加我们的主裁判。</p></div></details></li>
+  <li><details><summary><span class="rk">12</span><span class="lg"><img src="../assets/media/logos/vicdrift.png" alt="VicDrift · Calder Park 标志" loading="lazy"></span><b class="nm">VicDrift · Calder Park</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2024–25</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">州级系列赛</span><p>主场赛道。Wally 在这里证明了自己。</p></div></details></li>
+  <li><details><summary><span class="rk">13</span><span class="lg"><img src="../assets/media/logos/keep-it-reet.png" alt="Keep It Reet 标志" loading="lazy"></span><b class="nm">Keep It Reet</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2025–26</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">州级系列赛 · 维多利亚州</span><p>裁判辅助。</p></div></details></li>
+  <li><details><summary><span class="rk">14</span><span class="lg sq"><img src="../assets/media/logos/eastern-drift-championship.jpg" alt="Eastern Drift Championship 标志" loading="lazy"></span><b class="nm">Eastern Drift Championship</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2024</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">地区系列赛</span><p></p></div></details></li>
+ </ol>
+ <p class="micro" style="margin-top:16px">草稿列表：顺序、年份和名称待确认。</p>
+</section>
+
+<div class="mapwrap">
+ <canvas id="map" aria-label="Wally 服务地点地图"></canvas>
+ <div class="ov"><p class="micro m" style="margin-bottom:12px">Wally 去过的地方</p><h2 class="h">每个标记，都是我们实打实服务过的赛事。</h2></div>
+ <div class="now" id="now"></div>
+ <div class="stat"><b id="runs">0</b><span class="micro">在这些场地采集的跑动次数</span></div>
+</div>
+
+<section id="watch" style="padding-top:0">
+ <div class="watch">
+  <div class="wv"><button class="yt" type="button" data-id="ZyhCe-pMMao" aria-label="播放：深度解读 Formula DRIFT 多年来最重要的变革——Wally 系统详解">
+   <img src="../assets/media/fd-explainer.jpg?v=2" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+  <div class="wt"><p class="micro m">视频 · Formula DRIFT</p>
+   <h2 class="h">Formula DRIFT 亲自讲解 Wally。</h2>
+   <p>Formula DRIFT 称 Wally 是其多年来最重要的变革。在这部影片中，系列赛用自己的话讲述：Wally 如何与裁判协同工作，每一个成绩如何经过 Formula DRIFT 与 Race Data Labs 制定的透明流程，以及车手、车队和车迷为何可以信任比赛结果。</p>
+   <blockquote>“WALLY 不依靠人工智能做决定。没有黑箱。”<cite>Formula DRIFT</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="offer">
+ <div class="k"><span class="n">03</span><span class="micro">服务内容</span></div>
+ <h2 class="h">赛事所需，一家全包。</h2>
+ <div class="offers">
+  <article class="off wide">
+   <div class="offv"><video muted loop playsinline preload="none" poster="../assets/media/vis_lines.jpg" data-src="../assets/media/vis_lines.mp4"></video><span class="tag">占位视频</span></div>
+   <div class="offt"><span class="n">01</span><span class="micro m">面向车手与车队</span><h3 class="h">遥测平台</h3><p>每一节结束后，每位车手和车队都能拿回自己的跑动数据。看清线路，和全场高手对比，再把差距变成更好的赛车、更强的车手。</p></div>
+  </article>
+  <article class="off wide">
+   <div class="offv"><video muted loop playsinline preload="none" poster="../assets/media/vis_chase.jpg" data-src="../assets/media/vis_chase.mp4"></video><span class="tag">占位视频</span></div>
+   <div class="offt"><span class="n">02</span><span class="micro m">面向直播与大屏</span><h3 class="h">直播图形包装</h3><p>实时数据融入您的直播画面和现场大屏。观众当场就能看懂一轮跑动为什么得这个分，赞助商也多了新的曝光位。</p></div>
+  </article>
+  <article class="off">
+   <div class="offv"><video muted loop playsinline preload="none" poster="../assets/media/vis_tandem.jpg" data-src="../assets/media/vis_tandem.mp4"></video><span class="tag">占位视频</span></div>
+   <div class="offt"><span class="n">03</span><span class="micro m">面向分析与解说</span><h3 class="h">实时 3D 回放</h3><p>任何一次跑动，结束片刻即可 3D 重建。裁判、解说和车手都能看清到底发生了什么、为什么。</p></div>
+  </article>
+  <article class="off">
+   <div class="offv"><video muted loop playsinline preload="none" poster="../assets/media/vis_zone.jpg" data-src="../assets/media/vis_zone.mp4"></video><span class="tag">占位视频</span></div>
+   <div class="offt"><span class="n">04</span><span class="micro m">面向排位赛与裁判</span><h3 class="h">数字化评分</h3><p>按公开发布的方法进行程序化评分。可以自动完成排位赛，也可以在裁判身边提供数据。同一次跑动，结果永远一致。</p></div>
+  </article>
+  <article class="off">
+   <div class="offv"><video muted loop playsinline preload="none" poster="../assets/media/vis_arc.jpg" data-src="../assets/media/vis_arc.mp4"></video><span class="tag">占位视频</span></div>
+   <div class="offt"><span class="n">05</span><span class="micro m">面向主办方与汽联</span><h3 class="h">赛事官员、规程与赛道布局设计</h3><p>我们的人到您的赛事现场：赛事官员和主裁判，规则与规程编写，以及贴合您场地和赛制的赛道布局设计。</p></div>
+  </article>
+ </div>
+</section>
+
+<section id="uptime" class="upt" aria-label="99.91% 可用率">
+ <div class="upt-in">
+  <p class="micro m">可靠性</p>
+  <div class="upt-n"><b>99.91<i>%</i></b><span>可用率</span></div>
+  <div class="upt-bar" aria-hidden="true"><span></span></div>
+  <h2 class="h">久经考验。<br><span class="nw">军工级</span>交付品质。</h2>
+  <p class="upt-p">16 个国家的锦标赛，这项运动的大舞台。您的赛事一开播，我们就在线。</p>
+  <div class="been">
+   <h3 class="h">再大的场地，再复杂的配置。<br><em>该见的，我们都见过。</em></h3>
+   <p class="tags">街道赛道<i>/</i>体育场<i>/</i>沙漠<i>/</i>四大洲</p>
+   <ul class="venues"><li>Long Beach</li><li>Road Atlanta</li><li>华沙</li><li>Ferropolis</li><li>马斯喀特</li><li>利瓦</li><li>上海</li><li>天津</li><li>宁波</li><li>阿拉木图</li><li>雅加达</li><li>里加</li><li>马德里</li><li>Mondello Park</li><li>沃苏勒</li><li>Calder Park</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="wins">
+ <div class="k"><span class="n">04</span><span class="micro">您的赛事能得到什么</span></div>
+ <h2 class="h">赛事里的每个人，都是赢家。</h2>
+ <div class="wins">
+  <div class="win big"><span class="micro m">主办方</span><h3 class="h">不只是评分工具，而是更好的赛事。</h3>
+   <ul><li>抗议和争议更少，因为每一次判定都有数据支撑</li><li>每一次跑动都能产出新的直播和社媒内容</li><li>屏幕上的全新赞助曝光位</li><li>排位赛贴合您的赛程</li></ul></div>
+  <div class="win"><span class="micro m">裁判</span><h3 class="h">信息更多，判得更准。</h3><p>回放和数据为裁判组提供参考。风格分依然由您的裁判打。</p></div>
+  <div class="win"><span class="micro m">车手</span><h3 class="h">开得更好。</h3><p>每位车手都能看到自己的跑动，清楚知道每一分从哪里来。</p></div>
+  <div class="win"><span class="micro m">车队</span><h3 class="h">数据更好。</h3><p>逐次跑动的数据，供车队调校赛车，在两站之间持续进步。</p></div>
+  <div class="win"><span class="micro m">车迷</span><h3 class="h">完全透明。</h3><p>数据直接上直播，现场观众一看就懂结果。</p></div>
+ </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:60px"><div class="zero"><p class="micro m">Formula DRIFT 2026</p><p class="zb"><b>零</b>首站过后，没有一个成绩遭到抗议。</p><p class="micro">专门来挑错的车队，一个错也没找到。</p></div></section>
+<section style="padding-top:0"><div class="quotes">
+ <div><blockquote>Wally 系统让每个人都保持诚实，也让每个人看清需要做到什么。这种透明让所有人都做到位。</blockquote><cite class="micro">Fredric Aasbo · Formula DRIFT 冠军<span class="m">// FD 采访，需获授权</span></cite></div>
+ <div><blockquote>系统用得最多的车队，成绩最好。我们有数据证明。</blockquote><cite class="micro">Michael Vernuccio · Race Data Labs 首席工程师</cite></div>
+ <div class="q2"><blockquote>我们终于能给裁判们提供他们一直在要的工具了。</blockquote><cite class="micro">Ryan Sage · Formula DRIFT 总裁<span class="m">// 需获授权</span></cite></div>
+</div></section>
+
+<section style="padding-top:0"><div class="slop">
+ <div class="slop-img"><figure class="slopfig">
+   <img src="../assets/media/no-ai-slop-photo.jpg" alt="一个一脸困惑、被划掉的 AI 主持人">
+   <span class="badge">AI 栽判 v0.0</span>
+   <figcaption>“你得 87.3 分，应为我感觉是。相信我。上一圈刚学汇的。”</figcaption>
+   <svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="6" x2="94" y2="94"/><line x1="94" y1="6" x2="6" y2="94"/></svg>
+  </figure></div>
+ <div class="slop-txt"><div class="k"><span class="n">05</span><span class="micro">我们的立场</span></div>
+  <h2 class="h">拒绝 AI 垃圾。</h2>
+  <p class="proc"><b>100% 程序化。</b>每一个成绩都出自明确、可复现的流程。背后是我们久经验证的生产级技术，已在这项运动的最高级别赛事中实战运行。</p>
+  <p>没有 AI 主持人。没有 AI 定成绩。没有无人能质疑的黑箱。真实的人，真实的数据，真实的比赛。</p>
+  <ul>
+   <li>100% 程序化流程<span>■ 是</span></li><li>公开发布的评分方法<span>■ 是</span></li><li>同一次跑动，同一个结果<span>■ 始终</span></li><li>每一分都说得清<span>■ 是</span></li>
+   <li>最终裁决权在裁判<span>■ 是</span></li><li>由 AI 决定成绩<span class="no">■ 绝不</span></li></ul>
+ </div>
+</div></section>
+
+<section id="fit" style="padding-top:0">
+ <div class="k"><span class="n">06</span><span class="micro">如何融入您的赛事</span></div>
+ <h2 class="h">您的赛制。您的规则。我们即插即用。</h2>
+ <div class="steps">
+  <div class="step"><span class="n">01</span><h3 class="h">沟通</h3><p>告诉我们您的赛制和竞赛规程。我们会说明 Wally 能在哪些环节带来价值，以及费用多少。</p></div>
+  <div class="step"><span class="n">02</span><h3 class="h">部署</h3><p>赛前，我们为您的场地和参赛车手做好准备。车手的赛车无需任何改装。</p></div>
+  <div class="step"><span class="n">03</span><h3 class="h">比赛日</h3><p>我们的团队在您的赛事官员身旁运行 Wally。可以直接评分，也可以作为裁判工具。</p></div>
+  <div class="step"><span class="n">04</span><h3 class="h">赛后</h3><p>成绩、回放、直播图形和车手数据，随时可以分享。</p></div>
+ </div>
+</section>
+
+<section id="series" style="padding-top:0"><div class="odm">
+ <div><p class="micro m">面向系列赛与汽联</p><h2 class="h" style="margin-top:14px">以您自己的品牌运行 Wally。</h2><p style="color:#c9c8c0;margin-top:14px;max-width:52ch">直播图形、裁判台和车手平台，全部采用您系列赛的配色，由 Race Data Labs 提供技术支持。</p></div>
+ <a class="btn volt" href="series/">用您的系列赛名称预览 →</a>
+</div></section>
+
+<section id="contact" style="padding-top:0">
+ <div class="k"><span class="n">07</span><span class="micro">联系我们</span></div>
+ <h2 class="h" style="font-size:clamp(28px,3.6vw,54px);max-width:24ch">让下个赛季，成为人人都在谈论的那一季。</h2>
+ <p class="pick">选您方便的方式。</p>
+ <div class="ways">
+  <a class="way" href="https://wa.me/?text=%E6%82%A8%E5%A5%BD%EF%BC%8CRDL%EF%BC%81%E6%88%91%E6%83%B3%E8%81%8A%E8%81%8A%E5%9C%A8%E6%88%91%E4%BB%AC%E7%9A%84%E8%B5%9B%E4%BA%8B%E4%B8%AD%E4%BD%BF%E7%94%A8%20Wally%E3%80%82" target="_blank" rel="noopener">
+   <span class="wi wa-dot"></span><b>发 WhatsApp 给我们</b><p>联系团队最快的方式。无论您的赛事在哪里，随时给我们留言。</p><span class="go">打开 WhatsApp →</span></a>
+  <a class="way" href="#" onclick="return false">
+   <span class="wi">◷</span><b>预约会议</b><p>选个时间，开一场 20 分钟的视频会议。我们带您看看 Wally 如何融入您的赛事。</p><span class="go">选择时间 →</span></a>
+  <button class="way" type="button" id="openForm" aria-expanded="false" aria-controls="enq">
+   <span class="wi">✉</span><b>发送咨询</b><p>介绍一下您的锦标赛。我们会在一个工作日内回复。</p><span class="go">给我们留言 ↓</span></button>
+ </div>
+ <form id="enq" class="enq" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="92ec96a3-d383-44a1-8a0f-0dd018c1d4a8">
+  <input type="hidden" name="subject" value="New enquiry from racedatalabs.com [ZH]">
+  <input type="hidden" name="from_name" value="racedatalabs.com">
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+  <div class="field"><label for="f-name">姓名</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
+  <div class="field"><label for="f-email">邮箱</label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+  <div class="field"><label for="f-champ">锦标赛 / 赛事</label><input id="f-champ" type="text" name="championship"></div>
+  <div class="field"><label for="f-role">您的角色</label><select id="f-role" name="role"><option>赛事版权方 / 推广方</option><option>赛事总监</option><option>主裁判</option><option>转播 / 媒体</option><option>赞助商</option><option>车队 / 车手</option><option>其他</option></select></div>
+  <div class="field"><label for="f-rounds">每赛季站数</label><input id="f-rounds" type="text" name="rounds_per_season" inputmode="numeric"></div>
+  <div class="field"><label for="f-next">下一场赛事</label><input id="f-next" type="date" name="next_event"></div>
+  <div class="field full"><label for="f-msg">您希望改进什么？</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
+  <div class="full enq-foot"><button class="btn volt" type="submit">发送咨询</button><p class="enq-status" role="status" aria-live="polite"></p></div>
+ </form>
+</section>
+<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · 澳大利亚墨尔本</span><span>不靠猜。不画饼。</span></footer>
+<script>
+// count-up on proof band
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,to=+b.dataset.to,suf=b.dataset.suf||'';let t0;
+ const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-Math.pow(1-p,3)));b.textContent=v.toLocaleString('en-AU')+(p<1?'':suf);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);io.unobserve(b)}),{threshold:.6});
+document.querySelectorAll('.proof b[data-to]').forEach(b=>io.observe(b));
+// real deployment map (venues + run counts from the Wally DB)
+const cv=document.getElementById('map'),cx=cv.getContext('2d');let G,S,W,H;const HQ=[-37.81,144.96];
+let BG;function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ BG=document.createElement('canvas');BG.width=W*d;BG.height=H*d;const b=BG.getContext('2d');b.setTransform(d,0,0,d,0,0);const s=Math.min(W/360,H/140),r=Math.max(1,s*.6);b.fillStyle='rgba(244,243,236,.13)';
+ G.rows.forEach((row,i)=>{const la=G.lat0-i*G.step;for(let j=0;j<row.length;j++)if(row[j]==='1'){const[x,y]=pr(la,-180+G.step/2+j*G.step);b.fillRect(x-r/2,y-r/2,r,r)}})}
+function pr(la,lo){const s=Math.min(W/360,H/140)*1.0;const ox=(W-360*s)/2,oy=(H-138*s)/2;return[ox+(lo+180)*s,oy+(80-la)*s]}
+let t0=performance.now(),tot=0,shown=-1;const RU=document.getElementById('runs'),NOW=document.getElementById('now');
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+function draw(now){requestAnimationFrame(draw);if(!vis)return;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(BG,0,0);const d=devicePixelRatio||1;cx.setTransform(d,0,0,d,0,0);
+ const el=(now-t0)/1000,per=.42,n=Math.min(S.length,Math.floor(el/per)+1);const[hx,hy]=pr(...HQ);
+ for(let k=0;k<n;k++){const v=S[k],[x,y]=pr(v.lat,v.lon),age=el-k*per,p=Math.min(1,age/.9);const mx=(hx+x)/2,my=Math.min(hy,y)-Math.hypot(x-hx,y-hy)*.25;
+  cx.strokeStyle=`rgba(242,231,29,${k===n-1&&p<1?.9:.16})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(hx,hy);for(let i=1;i<=30*p;i++){const u=i/30;cx.lineTo((1-u)**2*hx+2*(1-u)*u*mx+u*u*x,(1-u)**2*hy+2*(1-u)*u*my+u*u*y)}cx.stroke();
+  if(p>=1){const rad=2+Math.sqrt(v.runs)/4.5;cx.fillStyle='rgba(242,231,29,.22)';cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill();cx.fillStyle='#F2E71D';cx.fillRect(x-2,y-2,4,4);
+   const pu=(age*1.1)%2;if(pu<1){cx.strokeStyle=`rgba(255,46,136,${.7-pu*.7})`;cx.beginPath();cx.arc(x,y,rad+pu*12,0,7);cx.stroke()}}}
+ if(n-1>shown){shown=n-1;const v=S[shown];tot+=v.runs;RU.textContent=tot.toLocaleString('en-AU');NOW.innerHTML=`${v.name} · ${v.country} <i>${v.series}</i>`}
+ cx.fillStyle='#FF2E88';cx.fillRect(hx-4,hy-4,8,8);cx.font='800 10px JetBrains Mono';cx.textAlign=hx>W-70?'right':'left';cx.fillText('RDL HQ',hx>W-70?hx-8:hx+8,hy+4);cx.textAlign='left';
+ if(el>S.length*per+5){t0=now;tot=0;shown=-1}}
+Promise.all([fetch('../assets/media/worldgrid.json').then(r=>r.json()),fetch('../assets/media/deploy-sites.json').then(r=>r.json())]).then(([g,s])=>{G=g;S=s.sort((a,b)=>a.lon-b.lon);size();addEventListener('resize',size);requestAnimationFrame(draw)});
+const ob=document.getElementById('openForm'),ef=document.getElementById('enq');
+ef.hidden=true;
+ob.onclick=()=>{const o=ef.hidden;ef.hidden=!o;ob.setAttribute('aria-expanded',o);if(o)ef.querySelector('input').focus({preventScroll:true})};
+</script>
+<script>
+(()=>{const vs=document.querySelectorAll('.offv video');const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))})();
+</script>
+<script>
+document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceChildren(f);b.style.cursor='default'},{once:true}));
+</script>
+<script>
+(()=>{const u=document.getElementById('uptime');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){u.classList.add('on');o.disconnect()}}),{threshold:.3}).observe(u)})();
+</script>
+<script>
+(()=>{const T=Object.assign({sending:'Sending…',sent:'Sent',ok:"Thanks. Your enquiry is in. We'll be in touch within one business day.",err:"Sorry, that didn't send ({error}). Please try again, or message us on WhatsApp.",submit:'Send inquiry'},(window.RDL_T||{}).home);const f=document.getElementById('enq'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;
+ const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent=T.sending;st.className='enq-status';st.textContent='';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent=T.ok;bt.textContent=T.sent;}
+  else throw new Error(j.message||('HTTP '+r.status));}
+ catch(err){st.className='enq-status err';st.textContent=T.err.replace('{error}',err.message);bt.disabled=false;bt.textContent=T.submit;}});})();
+</script>
+</body></html>

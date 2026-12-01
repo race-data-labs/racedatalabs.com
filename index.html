@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Race Data Labs | Wally drift scoring, telemetry & live data</title><link rel="icon" type="image/png" sizes="32x32" href="assets/media/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="assets/media/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/media/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/media/icons/apple-touch-icon.png"><meta name="theme-color" content="#0A0A0C"><meta name="description" content="Race Data Labs builds Wally: procedural drift scoring, telemetry, live broadcast graphics and 3D replays, trusted by championships in 16 countries.">
 <link rel="stylesheet" href="assets/rdl.css"><script src="assets/rdl-mark.js" defer></script>
 <style>
@@ -200,10 +200,22 @@ footer{padding:36px var(--pad);border-top:1px solid var(--line);display:flex;jus
  .comps summary{grid-template-columns:52px 1fr auto 18px;gap:4px 12px;padding:10px 0}.comps .rk{display:none}.comps .lg{grid-column:1;grid-row:1/3;height:34px;justify-content:center}.comps .lg img{max-width:52px;max-height:30px}.comps .lg.sq img{max-height:34px;max-width:34px}.comps .nm{grid-column:2;grid-row:1;font-size:14px}.comps .cty{grid-column:2;grid-row:2;font-size:11px}.comps .yr{grid-column:3;grid-row:1/3}.comps .pl{grid-column:4;grid-row:1/3}.comps .ds{padding:4px 6px 14px 70px}
  .mapwrap canvas{height:460px}.mapwrap .ov{max-width:80%}.mapwrap .now{bottom:14px;font-size:11px}.mapwrap .stat{bottom:44px}
 }
-</style></head><body>
+</style><link rel="alternate" hreflang="en" href=""><link rel="alternate" hreflang="fr" href="fr/"><link rel="alternate" hreflang="de" href="de/"><link rel="alternate" hreflang="it" href="it/"><link rel="alternate" hreflang="es" href="es/"><link rel="alternate" hreflang="zh-Hans" href="zh/"><link rel="alternate" hreflang="ja" href="ja/"><link rel="alternate" hreflang="ar" href="ar/"><link rel="alternate" hreflang="x-default" href=""><style>
+.langsw{position:relative;margin-inline-start:18px;font:800 12px/1 var(--mono,monospace);letter-spacing:.12em}
+.langsw summary{list-style:none;cursor:pointer;border:1px solid var(--line,#333);padding:9px 11px;color:var(--paper,#F4F3EC)}
+.langsw summary::-webkit-details-marker{display:none}
+.langsw summary::after{content:" ▾";color:var(--grey,#76767E)}
+.langsw[open] summary,.langsw summary:hover{border-color:var(--volt,#F2E71D)}
+.langmenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);background:var(--ink,#0A0A0C);border:1px solid var(--line,#333);display:grid;min-width:130px;z-index:50}
+.langmenu a{padding:11px 14px;color:var(--paper,#F4F3EC);text-decoration:none}
+.langmenu a:hover,.langmenu a[aria-current]{background:var(--volt,#F2E71D);color:var(--ink,#0A0A0C)}
+.langsw summary{white-space:nowrap}
+rdl-mark{direction:ltr;unicode-bidi:isolate}
+@media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
+</style><script>window.RDL_T={"home": {"sending": "Sending…", "sent": "Sent", "ok": "Thanks. Your enquiry is in. We'll be in touch within one business day.", "err": "Sorry, that didn't send ({error}). Please try again, or message us on WhatsApp.", "submit": "Send inquiry"}, "series": {"sending": "Sending…", "sent": "Sent", "ok": "Thanks. Your message is in. We'll reply within one business day.", "err": "Sorry, that didn't send ({error}). Please try again.", "submit": "Talk to us"}, "stop": "."}</script></head><body>
 <nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
  <div class="links"><a href="#comps">Championships</a><a href="#watch">Watch</a><a href="#offer">What we offer</a><a href="#wins">What you get</a><a href="#fit">How it works</a><a href="#series">For series</a><a href="#contact">Contact</a></div>
- <a class="btn volt" href="#contact">Talk to us</a></nav>
+ <a class="btn volt" href="#contact">Talk to us</a><details class="langsw"><summary aria-label="Language">EN</summary><div class="langmenu"><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="fr/" hreflang="fr" lang="fr">FR</a><a href="de/" hreflang="de" lang="de">DE</a><a href="it/" hreflang="it" lang="it">IT</a><a href="es/" hreflang="es" lang="es">ES</a><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
 
 <header class="hero">
  <div class="l">
@@ -440,13 +452,13 @@ document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{cons
 (()=>{const u=document.getElementById('uptime');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){u.classList.add('on');o.disconnect()}}),{threshold:.3}).observe(u)})();
 </script>
 <script>
-(()=>{const f=document.getElementById('enq'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
+(()=>{const T=Object.assign({sending:'Sending…',sent:'Sent',ok:"Thanks. Your enquiry is in. We'll be in touch within one business day.",err:"Sorry, that didn't send ({error}). Please try again, or message us on WhatsApp.",submit:'Send inquiry'},(window.RDL_T||{}).home);const f=document.getElementById('enq'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
 f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;
- const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent='Sending…';st.className='enq-status';st.textContent='';
+ const d=Object.fromEntries(new FormData(f));bt.disabled=true;bt.textContent=T.sending;st.className='enq-status';st.textContent='';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent="Thanks. Your enquiry is in. We'll be in touch within one business day.";bt.textContent='Sent';}
+  if(r.ok&&j.success){f.reset();st.className='enq-status ok';st.textContent=T.ok;bt.textContent=T.sent;}
   else throw new Error(j.message||('HTTP '+r.status));}
- catch(err){st.className='enq-status err';st.textContent="Sorry, that didn't send ("+err.message+"). Please try again, or message us on WhatsApp.";bt.disabled=false;bt.textContent='Send inquiry';}});})();
+ catch(err){st.className='enq-status err';st.textContent=T.err.replace('{error}',err.message);bt.disabled=false;bt.textContent=T.submit;}});})();
 </script>
 </body></html>
