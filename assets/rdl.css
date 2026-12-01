@@ -1,0 +1,38 @@
+/* RDL concept base — tokens from RDL Brand Guide v1.1 (to be replaced by kit 04-Web/rdl.css) */
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(fonts/NotoSansJP-900-subset.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --volt:#F2E71D;--magenta:#FF2E88;--ink:#0A0A0C;--paper:#F4F3EC;--grey:#76767E;
+  --ink-2:#121216;--ink-3:#1B1B21;--line:rgba(244,243,236,.12);
+  --mono:"JetBrains Mono",ui-monospace,monospace;--jp:"Noto Sans JP",sans-serif;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--paper);font-family:var(--mono);font-weight:500;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;line-height:1.55}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.h{font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.02}
+.micro{font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--grey)}
+.micro.m{color:var(--magenta)}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:800 14px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border:1.5px solid var(--paper);color:var(--paper);background:transparent;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover,.btn:focus-visible{background:var(--paper);color:var(--ink)}
+.btn.volt{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.btn.volt:hover{background:var(--paper);border-color:var(--paper)}
+.btn.wa::before{content:"";width:10px;height:10px;background:#25D366;border-radius:50%}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+.draft{position:fixed;z-index:999;left:12px;bottom:12px;background:var(--magenta);color:var(--ink);font:800 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 10px}
+/* Wordmark placeholder: mirrors the live-site glitch. Final build uses kit SVG geometry. */
+rdl-mark{display:inline-grid;font-family:var(--mono);font-weight:800;color:var(--paper);line-height:.9;letter-spacing:.02em}
+rdl-mark .w{display:block}
+rdl-mark .bar{display:block;position:relative}
+rdl-mark .bar svg{display:block;width:100%;height:100%;overflow:visible}
+rdl-mark[variant=oneline]{grid-auto-flow:column;align-items:center;gap:.28em}
+rdl-mark .tag{font-weight:500;font-size:.16em;letter-spacing:.32em;color:var(--magenta);margin-top:.9em;white-space:nowrap}
+.field{display:grid;gap:6px}
+.field label{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.field input,.field select,.field textarea{background:transparent;border:0;border-bottom:1.5px solid var(--line);color:var(--paper);font:500 16px/1.4 var(--mono);padding:10px 0;border-radius:0}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--volt)}
+.field select option{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
