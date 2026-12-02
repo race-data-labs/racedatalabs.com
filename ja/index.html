@@ -230,6 +230,13 @@ h2.h{font-size:clamp(30px,4.4vw,66px);max-width:20ch}
 .ch{display:grid;margin-top:28px}
 .ch a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
 .ch a span{color:var(--grey);font-weight:500;font-size:12px}.ch a:hover{color:var(--volt)}
+.offices{border-top:1px solid var(--line);padding:30px var(--pad) 6px}
+.offices ul{list-style:none;margin:0 auto;padding:0;max-width:1440px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.offices li{display:flex;flex-direction:column;gap:6px}
+.offices span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--volt);font-weight:800}
+.offices a{color:var(--paper);text-decoration:none;font-size:14px;overflow-wrap:anywhere}.offices a:hover{color:var(--volt)}
+@media(max-width:820px){.offices ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.offices ul{grid-template-columns:minmax(0,1fr)}.offices li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px}.offices a{overflow-wrap:normal;white-space:nowrap}}
+.offices a,.motto,footer .flinks{unicode-bidi:isolate}[dir=rtl] .offices a,[dir=rtl] .motto{direction:ltr}[dir=rtl] .offices a{text-align:right}[dir=rtl] .offices li{align-items:flex-start}footer .flinks a{unicode-bidi:isolate}
 footer{padding:36px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 @media(max-width:960px){
  .watch{grid-template-columns:1fr}.wv .yt{aspect-ratio:16/9}.wv{border-right:0;border-bottom:1px solid var(--line)}
@@ -466,6 +473,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
  </form>
 </section>
 
+<div class="offices" aria-label="Contact by region"><ul><li><span>RDL Global</span><a href="mailto:wally@racedatalabs.com">wally@racedatalabs.com</a></li><li><span>RDL Europe</span><a href="mailto:europe@racedatalabs.com">europe@racedatalabs.com</a></li><li><span>RDL USA</span><a href="mailto:jeremy@racedatalabs.com">jeremy@racedatalabs.com</a></li><li><span>RDL Middle East</span><a href="mailto:roman@racedatalabs.com">roman@racedatalabs.com</a></li></ul></div>
 <footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · オーストラリア・メルボルン</span><span class="flinks"><a href="../media/">メディア</a> · <a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span class="motto">The Original. The Best.<br>Enjoy Life. Do Fun Shit.</span></footer>
 <script>
 // count-up on proof band
