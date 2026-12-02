@@ -30,11 +30,15 @@ footer .flinks a{color:var(--grey)}
 .hero .r video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.75)}
 .hero .r .tag{position:absolute;left:18px;bottom:18px;background:var(--ink);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .hero .r .tag b{color:var(--volt)}
-/* square header reel: shown whole, never cropped */
-.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.hero .r{display:flex;align-items:center;justify-content:center;padding:clamp(24px,3.2vw,56px);background:radial-gradient(circle at 50% 50%,#16161b,var(--ink) 70%)}
-.hero .r video{position:relative;inset:auto;width:min(100%,calc(100vh - 69px - 2*clamp(24px,3.2vw,56px)));height:auto;aspect-ratio:1/1;object-fit:contain;filter:none;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
-@media(max-width:960px){header.hero{grid-template-columns:minmax(0,1fr)}header.hero>.r{min-height:0;padding:0 var(--pad) 32px;border-top:0}header.hero>.r video{width:100%}}
+/* square header reel: as big as the hero allows, edges faded into the page */
+.hero{--vs:min(calc(100vh - 69px),56vw);grid-template-columns:minmax(0,1fr) var(--vs)}
+.hero .r{border:0;display:flex;align-items:center;justify-content:center;background:none}
+.hero .r video{position:relative;inset:auto;width:var(--vs);height:var(--vs);object-fit:cover;filter:none;background:var(--ink);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-composite:intersect}
+[dir=rtl] .hero .r video{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-image:linear-gradient(270deg,transparent 0,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%)}
+@media(max-width:960px){header.hero{grid-template-columns:minmax(0,1fr)}header.hero>.r{min-height:0;padding:0 0 12px;border-top:0}
+ header.hero>.r video,[dir=rtl] header.hero>.r video{width:100%;height:auto;aspect-ratio:1/1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%)}}
 .proof{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 .proof div{padding:26px 22px;border-right:1px solid var(--line)}
 .proof div:last-child{border:0}
@@ -240,7 +244,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <p class="sub">16か国・12のチャンピオンシップが、正確な結果を Race Data Labs に託しています。憶測なし。空約束なし。結果の判定に AI は関与しません。</p>
   <div class="ctas"><a class="btn volt" href="#contact">大会に Wally を導入する</a><a class="btn wa" href="#contact">WhatsApp で連絡</a></div>
  </div>
- <div class="r"><video src="../assets/media/hero_reel.mp4?v=sq1" poster="../assets/media/hero_reel.jpg?v=sq1" autoplay muted loop playsinline aria-hidden="true"></video></div>
+ <div class="r"><video src="../assets/media/hero_reel.mp4?v=sq2" poster="../assets/media/hero_reel.jpg?v=sq2" autoplay muted loop playsinline aria-hidden="true"></video></div>
 </header>
 
 <div class="proof" aria-label="実績">
