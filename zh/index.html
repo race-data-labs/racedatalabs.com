@@ -12,6 +12,9 @@ nav.top .links a{white-space:nowrap}nav.top .btn{white-space:nowrap}
 @media(max-width:1560px){nav.top .links{gap:18px}nav.top .links a.opt{display:none}}
 @media(max-width:1200px){nav.top .links a.opt2{display:none}}
 footer .flinks a{color:var(--grey)}
+.ctab{padding-block:clamp(40px,5vw,64px)}
+.ctab-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--volt);padding:clamp(22px,3vw,36px)}
+.ctab h2{font-size:clamp(22px,2.6vw,38px);margin:0;max-width:30ch}
 .feat{max-width:1440px;margin:0 auto;padding:0 var(--pad) 80px}
 .feat-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
@@ -254,7 +257,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 @media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;800&display=swap"><style>:root{--mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace}body,input,textarea,select,button{font-family:var(--mono)}.h,h1,h2,h3{letter-spacing:0!important;line-height:1.25}</style><style>.way+.way::before{content:"或";font-size:11px}</style><script>window.RDL_T={"home": {"sending": "发送中……", "sent": "已发送", "ok": "谢谢，您的咨询已收到。我们会在一个工作日内与您联系。", "err": "抱歉，发送失败（{error}）。请重试，或通过 WhatsApp 联系我们。", "submit": "发送咨询"}, "series": {"sending": "发送中……", "sent": "已发送", "ok": "谢谢，您的留言已收到。我们会在一个工作日内回复。", "err": "抱歉，发送失败（{error}）。请重试。", "submit": "和我们聊聊"}, "stop": "。"}</script></head><body>
 <nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
- <div class="links"><a href="#comps">合作赛事</a><a class="opt" href="#watch">视频</a><a class="opt2" href="#offer">服务内容</a><a class="opt" href="#wins">您的收获</a><a class="opt" href="#fit">合作流程</a><a class="opt2" href="#series">系列赛方案</a><a href="#contact">联系我们</a><a class="opt" href="../media/">媒体</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
+ <div class="links"><a class="opt" href="#watch">视频</a><a class="opt2" href="#offer">服务内容</a><a href="#comps">合作赛事</a><a class="opt" href="#wins">您的收获</a><a class="opt" href="#fit">合作流程</a><a class="opt2" href="#series">系列赛方案</a><a href="#contact">联系我们</a><a class="opt" href="../media/">媒体</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
  <a class="btn volt" href="#contact">和我们聊聊</a><details class="langsw"><summary aria-label="Language">中文</summary><div class="langmenu"><a href="../" hreflang="en" lang="en">EN</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
 
 <header class="hero">
@@ -276,50 +279,6 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 </div>
 <div class="ticker logos" aria-label="使用 Wally 的锦标赛"><div class="t"><span><img src="../assets/media/logos/formula-drift.svg" alt=""></span><span><img src="../assets/media/logos/drift-masters.svg" alt=""></span><span><img src="../assets/media/logos/drift-france.png" alt=""></span><span><img src="../assets/media/logos/royal-drift-series.png" alt=""></span><span><img src="../assets/media/logos/liwa.svg" alt=""></span><span><img src="../assets/media/logos/fd-southeast-asia.jpg" alt=""></span><span><img src="../assets/media/logos/klutch-kickers.png" alt=""></span><span><img src="../assets/media/logos/vicdrift.png" alt=""></span><span><img src="../assets/media/logos/keep-it-reet.png" alt=""></span><span><img src="../assets/media/logos/oidc.jpg" alt=""></span><span><img src="../assets/media/logos/cads.jpg" alt=""></span><span><img src="../assets/media/logos/vermo-drift.jpg" alt=""></span><span><img src="../assets/media/logos/eastern-drift-championship.jpg" alt=""></span><span><img src="../assets/media/logos/formula-drift.svg" alt=""></span><span><img src="../assets/media/logos/drift-masters.svg" alt=""></span><span><img src="../assets/media/logos/drift-france.png" alt=""></span><span><img src="../assets/media/logos/royal-drift-series.png" alt=""></span><span><img src="../assets/media/logos/liwa.svg" alt=""></span><span><img src="../assets/media/logos/fd-southeast-asia.jpg" alt=""></span><span><img src="../assets/media/logos/klutch-kickers.png" alt=""></span><span><img src="../assets/media/logos/vicdrift.png" alt=""></span><span><img src="../assets/media/logos/keep-it-reet.png" alt=""></span><span><img src="../assets/media/logos/oidc.jpg" alt=""></span><span><img src="../assets/media/logos/cads.jpg" alt=""></span><span><img src="../assets/media/logos/vermo-drift.jpg" alt=""></span><span><img src="../assets/media/logos/eastern-drift-championship.jpg" alt=""></span></div></div>
 
-<section id="trust">
- <div class="rules">
-  <div><div class="k"><span class="n">01</span><span class="micro">权威</span></div>
-   <h2 class="h">我们不抄规程。我们写规程。</h2>
-   <p class="lead">别人照搬的飘移规则与规程，出自我们之手。它们源于我们与全球精英车手、车队、裁判和赛事方的深度合作与反复磋商。</p>
-   <p class="lead strong">经验与成果，无可复制。</p></div>
-  <div class="docs">
-   <div class="d"><b>Formula DRIFT · 2026 裁判规程</b><span class="st">现行有效</span><span class="q">PRO 排位赛的线路与角度由 UDSM 和 Race Data Labs 技术评分，风格分仍由裁判打。</span></div>
-   <div class="d"><b>Royal Drift Series · 裁判规程</b><span class="st">现行有效</span><span class="q">Wally 写入规程，成为该系列赛的飘移评判辅助系统。</span></div>
-   <div class="d"><b>Championnat de France de Drift · 2026</b><span class="st">续约</span><span class="q">排位赛回归，由 Wally 评分。</span></div>
-   <div class="d"><b>UDSM v1 · Universal Drift Scoring Method</b><span class="st">已发布</span><span class="q">通用飘移评分方法，由 Race Data Labs 与一线飘移裁判共同编写。</span></div>
-  </div>
- </div>
-</section>
-
-<section id="comps" style="padding-top:0">
- <div class="k"><span class="n">02</span><span class="micro">合作过的锦标赛</span></div>
- <h2 class="h">从飘移的世界舞台，到家门口的赛道。</h2>
- <ol class="comps">
-  <li><details><summary><span class="rk">01</span><span class="lg"><img src="../assets/media/logos/formula-drift.svg" alt="Formula DRIFT PRO 标志" loading="lazy"></span><b class="nm">Formula DRIFT PRO</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">职业锦标赛</span><p>PRO 排位赛由 UDSM 评分，数据直接上直播。</p></div></details></li>
-  <li><details><summary><span class="rk">02</span><span class="lg"><img src="../assets/media/logos/formula-drift-prospec.svg" alt="Formula DRIFT PRO SPEC 标志" loading="lazy"></span><b class="nm">Formula DRIFT PRO SPEC</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">职业锦标赛</span><p>为 FD PRO SPEC 组别提供排位赛数据与裁判工具。</p></div></details></li>
-  <li><details><summary><span class="rk">03</span><span class="lg"><img src="../assets/media/logos/drift-masters.svg" alt="Drift Masters 标志" loading="lazy"></span><b class="nm">Drift Masters</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/eu.svg" alt=""></span>欧洲</span><span class="yr">2024–25</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">欧洲锦标赛</span><p>全赛季裁判工具，覆盖 6 个国家。</p></div></details></li>
-  <li><details><summary><span class="rk">04</span><span class="lg sq"><img src="../assets/media/logos/royal-drift-series.png" alt="Royal Drift Series 标志" loading="lazy"></span><b class="nm">Royal Drift Series</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/cn.svg" alt=""></span>中国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">国际系列赛</span><p>写入裁判规程。奖金池 100 万美元的系列赛。</p></div></details></li>
-  <li><details><summary><span class="rk">05</span><span class="lg sq"><img src="../assets/media/logos/fd-southeast-asia.jpg" alt="FD Southeast Asia 标志" loading="lazy"></span><b class="nm">FD Southeast Asia</b><span class="cty"><span class="fl multi" aria-hidden="true"><img src="../assets/media/flags/ph.svg" alt=""><img src="../assets/media/flags/id.svg" alt=""><img src="../assets/media/flags/th.svg" alt=""><img src="../assets/media/flags/my.svg" alt=""></span>东南亚</span><span class="yr">2026</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">国际系列赛</span><p>UDSM 自动化排位赛，另配 RDL 裁判组。</p></div></details></li>
-  <li><details><summary><span class="rk">06</span><span class="lg"><img src="../assets/media/logos/drift-france.png" alt="Championnat de France de Drift 标志" loading="lazy"></span><b class="nm">Championnat de France de Drift</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/fr.svg" alt=""></span>法国</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛 · FFSA</span><p>排位赛 100% 自动评分，覆盖 PRO 与 ELITE 组别。</p></div></details></li>
-  <li><details><summary><span class="rk">07</span><span class="lg sq"><img src="../assets/media/logos/oidc.jpg" alt="Oman International Drift Championship 标志" loading="lazy"></span><b class="nm">Oman International Drift Championship</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/om.svg" alt=""></span>阿曼</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛</span><p>每一站都在，与阿曼汽车协会携手。</p></div></details></li>
-  <li><details><summary><span class="rk">08</span><span class="lg"><img src="../assets/media/logos/liwa.svg" alt="LIWA International Festival 标志" loading="lazy"></span><b class="nm">LIWA International Festival</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/ae.svg" alt=""></span>阿联酋</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">嘉年华</span><p>阿布扎比的沙漠赛车嘉年华。</p></div></details></li>
-  <li><details><summary><span class="rk">09</span><span class="lg"><img src="../assets/media/logos/klutch-kickers.png" alt="Klutch Kickers $100K Drift Series 标志" loading="lazy"></span><b class="nm">Klutch Kickers $100K Drift Series</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">Pro-Am 系列赛</span><p>阿拉巴马州，共五站。</p></div></details></li>
-  <li><details><summary><span class="rk">10</span><span class="lg sq"><img src="../assets/media/logos/cads.jpg" alt="CADS 标志" loading="lazy"></span><b class="nm">CADS</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/kz.svg" alt=""></span>哈萨克斯坦</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛</span><p>中亚飘移锦标赛。</p></div></details></li>
-  <li><details><summary><span class="rk">11</span><span class="lg ph"><img src="../assets/media/logos/vermo-drift.jpg" alt="Vermo Drift 标志" loading="lazy"></span><b class="nm">Vermo Drift</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/fi.svg" alt=""></span>芬兰</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国系列赛</span><p>裁判辅助，外加我们的主裁判。</p></div></details></li>
-  <li><details><summary><span class="rk">12</span><span class="lg"><img src="../assets/media/logos/vicdrift.png" alt="VicDrift · Calder Park 标志" loading="lazy"></span><b class="nm">VicDrift · Calder Park</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2024–25</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">州级系列赛</span><p>主场赛道。Wally 在这里证明了自己。</p></div></details></li>
-  <li><details><summary><span class="rk">13</span><span class="lg"><img src="../assets/media/logos/keep-it-reet.png" alt="Keep It Reet 标志" loading="lazy"></span><b class="nm">Keep It Reet</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2025–26</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">州级系列赛 · 维多利亚州</span><p>裁判辅助。</p></div></details></li>
-  <li><details><summary><span class="rk">14</span><span class="lg sq"><img src="../assets/media/logos/eastern-drift-championship.jpg" alt="Eastern Drift Championship 标志" loading="lazy"></span><b class="nm">Eastern Drift Championship</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2024</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">地区系列赛</span><p></p></div></details></li>
- </ol>
- <p class="micro" style="margin-top:16px">草稿列表：顺序、年份和名称待确认。</p>
-</section>
-
-<div class="mapwrap">
- <canvas id="map" aria-label="Wally 服务地点地图"></canvas>
- <div class="ov"><p class="micro m" style="margin-bottom:12px">Wally 去过的地方</p><h2 class="h">每个标记，都是我们实打实服务过的赛事。</h2></div>
- <div class="now" id="now"></div>
- <div class="stat"><b id="runs">0</b><span class="micro">在这些场地采集的跑动次数</span></div>
-</div>
-
 <section id="watch" style="padding-top:clamp(70px,9vw,120px)">
  <div class="watch">
   <div class="wv"><button class="yt" type="button" data-id="ZyhCe-pMMao" aria-label="播放：深度解读 Formula DRIFT 多年来最重要的变革——Wally 系统详解">
@@ -331,13 +290,9 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   </div>
  </div>
 </section>
-<div class="feat" aria-label="媒体报道">
- <div class="feat-h"><span class="micro m">媒体报道</span><a class="btn" href="../media/">全部媒体与访谈 →</a></div>
- <div class="fgrid"><article class="fc"><button class="yt" type="button" data-id="RFjjuiJxnJE" aria-label="Play: James Deane vs Matt Field | #FDSEA | Race Data Labs Review"><img src="../assets/media/press/RFjjuiJxnJE.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">15 min</span></button><div class="fb"><span class="fo">Formula DRIFT<span>3 Sep 2026</span></span><b>James Deane vs Matt Field | #FDSEA | Race Data Labs Review</b></div></article><article class="fc"><button class="yt" type="button" data-id="qXmjWpqpCc4" aria-label="Play: The Tech Changing Drift Forever w/ Race Data Labs"><img src="../assets/media/press/qXmjWpqpCc4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">143 min</span></button><div class="fb"><span class="fo">The Outerzone Podcast · Formula DRIFT<span>11 Mar 2026</span></span><b>The Tech Changing Drift Forever w/ Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="gUC_8Ga4Hk4" aria-label="Play: Did the Wally System Work in Formula Drift? (Behind the Camera EP 113)"><img src="../assets/media/press/gUC_8Ga4Hk4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">119 min</span></button><div class="fb"><span class="fo">Daily Driver Media<span>5 Nov 2026</span></span><b>Did the Wally System Work in Formula Drift? (Behind the Camera EP 113)</b></div></article><article class="fc"><button class="yt" type="button" data-id="ZyhCe-pMMao" aria-label="Play: Inside Formula DRIFT&#x27;s Most Important Change in Years | Wally System Explained"><img src="../assets/media/press/ZyhCe-pMMao.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">4 min</span></button><div class="fb"><span class="fo">Formula DRIFT<span>2 Jun 2026</span></span><b>Inside Formula DRIFT&#x27;s Most Important Change in Years | Wally System Explained</b></div></article><article class="fc"><button class="yt" type="button" data-id="76rTwcAsphE" aria-label="Play: FAQ Saison 2026 (in French)"><img src="../assets/media/press/76rTwcAsphE.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">19 min</span></button><div class="fb"><span class="fo">Championnat de France de Drift FFSA<span>16 Mar 2026</span></span><b>FAQ Saison 2026 (in French)</b></div></article><article class="fc"><a class="yt pr" href="https://royalds.cn/en/news/wally-telemetry-race-data-labs" target="_blank" rel="noopener" aria-label="Read: Royal Drift Series becomes part of the global Wally Drift Telemetry by Race Data Labs"><img src="../assets/media/logos/royal-drift-series.png" alt="Royal Drift Series" loading="lazy"><span class="dur">Press ↗</span></a><div class="fb"><span class="fo">Royal Drift Series<span>9 Apr 2026</span></span><b>Royal Drift Series becomes part of the global Wally Drift Telemetry by Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="DVXQhBYOS5s" aria-label="Play: Is This the Future of Drift Judging? | Driftheads x Race Data Labs"><img src="../assets/media/press/DVXQhBYOS5s.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">27 min</span></button><div class="fb"><span class="fo">DRIFTheads<span>19 Jun 2025</span></span><b>Is This the Future of Drift Judging? | Driftheads x Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="HStHyw1uYqQ" aria-label="Play: Race Data Labs and True Drift"><img src="../assets/media/press/HStHyw1uYqQ.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">131 min</span></button><div class="fb"><span class="fo">The Outerzone Podcast · Formula DRIFT<span>23 Sep 2026</span></span><b>Race Data Labs and True Drift</b></div></article></div>
-</div>
 
 <section id="offer">
- <div class="k"><span class="n">03</span><span class="micro">服务内容</span></div>
+ <div class="k"><span class="n">01</span><span class="micro">服务内容</span></div>
  <h2 class="h">赛事所需，一家全包。</h2>
  <div class="offers">
   <article class="off wide">
@@ -363,6 +318,13 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
  </div>
 </section>
 
+<div class="mapwrap">
+ <canvas id="map" aria-label="Wally 服务地点地图"></canvas>
+ <div class="ov"><p class="micro m" style="margin-bottom:12px">Wally 去过的地方</p><h2 class="h">每个标记，都是我们实打实服务过的赛事。</h2></div>
+ <div class="now" id="now"></div>
+ <div class="stat"><b id="runs">0</b><span class="micro">在这些场地采集的跑动次数</span></div>
+</div>
+
 <section id="uptime" class="upt" aria-label="99.91% 可用率">
  <div class="upt-in">
   <p class="micro m">可靠性</p>
@@ -378,6 +340,53 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
  </div>
 </section>
 
+<section class="ctab" aria-label="和我们聊聊"><div class="ctab-in"><h2 class="h">心动了？聊聊您的赛季。</h2><a class="btn volt" href="#contact">和我们聊聊</a></div></section>
+
+<section id="trust">
+ <div class="rules">
+  <div><div class="k"><span class="n">02</span><span class="micro">权威</span></div>
+   <h2 class="h">我们不抄规程。我们写规程。</h2>
+   <p class="lead">别人照搬的飘移规则与规程，出自我们之手。它们源于我们与全球精英车手、车队、裁判和赛事方的深度合作与反复磋商。</p>
+   <p class="lead strong">经验与成果，无可复制。</p></div>
+  <div class="docs">
+   <div class="d"><b>Formula DRIFT · 2026 裁判规程</b><span class="st">现行有效</span><span class="q">PRO 排位赛的线路与角度由 UDSM 和 Race Data Labs 技术评分，风格分仍由裁判打。</span></div>
+   <div class="d"><b>Royal Drift Series · 裁判规程</b><span class="st">现行有效</span><span class="q">Wally 写入规程，成为该系列赛的飘移评判辅助系统。</span></div>
+   <div class="d"><b>Championnat de France de Drift · 2026</b><span class="st">续约</span><span class="q">排位赛回归，由 Wally 评分。</span></div>
+   <div class="d"><b>UDSM v1 · Universal Drift Scoring Method</b><span class="st">已发布</span><span class="q">通用飘移评分方法，由 Race Data Labs 与一线飘移裁判共同编写。</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="comps" style="padding-top:0">
+ <div class="k"><span class="n">03</span><span class="micro">合作过的锦标赛</span></div>
+ <h2 class="h">从飘移的世界舞台，到家门口的赛道。</h2>
+ <ol class="comps">
+  <li><details><summary><span class="rk">01</span><span class="lg"><img src="../assets/media/logos/formula-drift.svg" alt="Formula DRIFT PRO 标志" loading="lazy"></span><b class="nm">Formula DRIFT PRO</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">职业锦标赛</span><p>PRO 排位赛由 UDSM 评分，数据直接上直播。</p></div></details></li>
+  <li><details><summary><span class="rk">02</span><span class="lg"><img src="../assets/media/logos/formula-drift-prospec.svg" alt="Formula DRIFT PRO SPEC 标志" loading="lazy"></span><b class="nm">Formula DRIFT PRO SPEC</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">职业锦标赛</span><p>为 FD PRO SPEC 组别提供排位赛数据与裁判工具。</p></div></details></li>
+  <li><details><summary><span class="rk">03</span><span class="lg"><img src="../assets/media/logos/drift-masters.svg" alt="Drift Masters 标志" loading="lazy"></span><b class="nm">Drift Masters</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/eu.svg" alt=""></span>欧洲</span><span class="yr">2024–25</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">欧洲锦标赛</span><p>全赛季裁判工具，覆盖 6 个国家。</p></div></details></li>
+  <li><details><summary><span class="rk">04</span><span class="lg sq"><img src="../assets/media/logos/royal-drift-series.png" alt="Royal Drift Series 标志" loading="lazy"></span><b class="nm">Royal Drift Series</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/cn.svg" alt=""></span>中国</span><span class="yr">2026–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">国际系列赛</span><p>写入裁判规程。奖金池 100 万美元的系列赛。</p></div></details></li>
+  <li><details><summary><span class="rk">05</span><span class="lg sq"><img src="../assets/media/logos/fd-southeast-asia.jpg" alt="FD Southeast Asia 标志" loading="lazy"></span><b class="nm">FD Southeast Asia</b><span class="cty"><span class="fl multi" aria-hidden="true"><img src="../assets/media/flags/ph.svg" alt=""><img src="../assets/media/flags/id.svg" alt=""><img src="../assets/media/flags/th.svg" alt=""><img src="../assets/media/flags/my.svg" alt=""></span>东南亚</span><span class="yr">2026</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">国际系列赛</span><p>UDSM 自动化排位赛，另配 RDL 裁判组。</p></div></details></li>
+  <li><details><summary><span class="rk">06</span><span class="lg"><img src="../assets/media/logos/drift-france.png" alt="Championnat de France de Drift 标志" loading="lazy"></span><b class="nm">Championnat de France de Drift</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/fr.svg" alt=""></span>法国</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛 · FFSA</span><p>排位赛 100% 自动评分，覆盖 PRO 与 ELITE 组别。</p></div></details></li>
+  <li><details><summary><span class="rk">07</span><span class="lg sq"><img src="../assets/media/logos/oidc.jpg" alt="Oman International Drift Championship 标志" loading="lazy"></span><b class="nm">Oman International Drift Championship</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/om.svg" alt=""></span>阿曼</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛</span><p>每一站都在，与阿曼汽车协会携手。</p></div></details></li>
+  <li><details><summary><span class="rk">08</span><span class="lg"><img src="../assets/media/logos/liwa.svg" alt="LIWA International Festival 标志" loading="lazy"></span><b class="nm">LIWA International Festival</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/ae.svg" alt=""></span>阿联酋</span><span class="yr">2025–27</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">嘉年华</span><p>阿布扎比的沙漠赛车嘉年华。</p></div></details></li>
+  <li><details><summary><span class="rk">09</span><span class="lg"><img src="../assets/media/logos/klutch-kickers.png" alt="Klutch Kickers $100K Drift Series 标志" loading="lazy"></span><b class="nm">Klutch Kickers $100K Drift Series</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/us.svg" alt=""></span>美国</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">Pro-Am 系列赛</span><p>阿拉巴马州，共五站。</p></div></details></li>
+  <li><details><summary><span class="rk">10</span><span class="lg sq"><img src="../assets/media/logos/cads.jpg" alt="CADS 标志" loading="lazy"></span><b class="nm">CADS</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/kz.svg" alt=""></span>哈萨克斯坦</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国锦标赛</span><p>中亚飘移锦标赛。</p></div></details></li>
+  <li><details><summary><span class="rk">11</span><span class="lg ph"><img src="../assets/media/logos/vermo-drift.jpg" alt="Vermo Drift 标志" loading="lazy"></span><b class="nm">Vermo Drift</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/fi.svg" alt=""></span>芬兰</span><span class="yr">2025</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">全国系列赛</span><p>裁判辅助，外加我们的主裁判。</p></div></details></li>
+  <li><details><summary><span class="rk">12</span><span class="lg"><img src="../assets/media/logos/vicdrift.png" alt="VicDrift · Calder Park 标志" loading="lazy"></span><b class="nm">VicDrift · Calder Park</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2024–25</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">州级系列赛</span><p>主场赛道。Wally 在这里证明了自己。</p></div></details></li>
+  <li><details><summary><span class="rk">13</span><span class="lg"><img src="../assets/media/logos/keep-it-reet.png" alt="Keep It Reet 标志" loading="lazy"></span><b class="nm">Keep It Reet</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2025–26</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">州级系列赛 · 维多利亚州</span><p>裁判辅助。</p></div></details></li>
+  <li><details><summary><span class="rk">14</span><span class="lg sq"><img src="../assets/media/logos/eastern-drift-championship.jpg" alt="Eastern Drift Championship 标志" loading="lazy"></span><b class="nm">Eastern Drift Championship</b><span class="cty"><span class="fl" aria-hidden="true"><img src="../assets/media/flags/au.svg" alt=""></span>澳大利亚</span><span class="yr">2024</span><span class="pl" aria-hidden="true"></span></summary><div class="ds"><span class="micro">地区系列赛</span><p></p></div></details></li>
+ </ol>
+ <p class="micro" style="margin-top:16px">草稿列表：顺序、年份和名称待确认。</p>
+</section>
+
+<section style="padding-top:0;padding-bottom:60px"><div class="zero"><p class="micro m">Formula DRIFT 2026</p><p class="zb"><b>零</b>首站过后，没有一个成绩遭到抗议。</p><p class="micro">专门来挑错的车队，一个错也没找到。</p></div></section>
+
+<section style="padding-top:0"><div class="quotes">
+ <div><blockquote>Wally 系统让每个人都保持诚实，也让每个人看清需要做到什么。这种透明让所有人都做到位。</blockquote><cite class="micro">Fredric Aasbo · Formula DRIFT 冠军<span class="m">// FD 采访，需获授权</span></cite></div>
+ <div><blockquote>系统用得最多的车队，成绩最好。我们有数据证明。</blockquote><cite class="micro">Michael Vernuccio · Race Data Labs 首席工程师</cite></div>
+ <div class="q2"><blockquote>我们终于能给裁判们提供他们一直在要的工具了。</blockquote><cite class="micro">Ryan Sage · Formula DRIFT 总裁<span class="m">// 需获授权</span></cite></div>
+</div></section>
+
 <section id="wins">
  <div class="k"><span class="n">04</span><span class="micro">您的赛事能得到什么</span></div>
  <h2 class="h">赛事里的每个人，都是赢家。</h2>
@@ -390,13 +399,6 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="win"><span class="micro m">车迷</span><h3 class="h">完全透明。</h3><p>数据直接上直播，现场观众一看就懂结果。</p></div>
  </div>
 </section>
-
-<section style="padding-top:0;padding-bottom:60px"><div class="zero"><p class="micro m">Formula DRIFT 2026</p><p class="zb"><b>零</b>首站过后，没有一个成绩遭到抗议。</p><p class="micro">专门来挑错的车队，一个错也没找到。</p></div></section>
-<section style="padding-top:0"><div class="quotes">
- <div><blockquote>Wally 系统让每个人都保持诚实，也让每个人看清需要做到什么。这种透明让所有人都做到位。</blockquote><cite class="micro">Fredric Aasbo · Formula DRIFT 冠军<span class="m">// FD 采访，需获授权</span></cite></div>
- <div><blockquote>系统用得最多的车队，成绩最好。我们有数据证明。</blockquote><cite class="micro">Michael Vernuccio · Race Data Labs 首席工程师</cite></div>
- <div class="q2"><blockquote>我们终于能给裁判们提供他们一直在要的工具了。</blockquote><cite class="micro">Ryan Sage · Formula DRIFT 总裁<span class="m">// 需获授权</span></cite></div>
-</div></section>
 
 <section style="padding-top:0"><div class="slop">
  <div class="slop-img"><figure class="slopfig">
@@ -431,6 +433,11 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
  <a class="btn volt" href="series/">用您的系列赛名称预览 →</a>
 </div></section>
 
+<div class="feat" aria-label="媒体报道">
+ <div class="feat-h"><span class="micro m">媒体报道</span><a class="btn" href="../media/">全部媒体与访谈 →</a></div>
+ <div class="fgrid"><article class="fc"><button class="yt" type="button" data-id="RFjjuiJxnJE" aria-label="Play: James Deane vs Matt Field | #FDSEA | Race Data Labs Review"><img src="../assets/media/press/RFjjuiJxnJE.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">15 min</span></button><div class="fb"><span class="fo">Formula DRIFT<span>3 Sep 2026</span></span><b>James Deane vs Matt Field | #FDSEA | Race Data Labs Review</b></div></article><article class="fc"><button class="yt" type="button" data-id="qXmjWpqpCc4" aria-label="Play: The Tech Changing Drift Forever w/ Race Data Labs"><img src="../assets/media/press/qXmjWpqpCc4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">143 min</span></button><div class="fb"><span class="fo">The Outerzone Podcast · Formula DRIFT<span>11 Mar 2026</span></span><b>The Tech Changing Drift Forever w/ Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="gUC_8Ga4Hk4" aria-label="Play: Did the Wally System Work in Formula Drift? (Behind the Camera EP 113)"><img src="../assets/media/press/gUC_8Ga4Hk4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">119 min</span></button><div class="fb"><span class="fo">Daily Driver Media<span>5 Nov 2026</span></span><b>Did the Wally System Work in Formula Drift? (Behind the Camera EP 113)</b></div></article><article class="fc"><button class="yt" type="button" data-id="ZyhCe-pMMao" aria-label="Play: Inside Formula DRIFT&#x27;s Most Important Change in Years | Wally System Explained"><img src="../assets/media/press/ZyhCe-pMMao.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">4 min</span></button><div class="fb"><span class="fo">Formula DRIFT<span>2 Jun 2026</span></span><b>Inside Formula DRIFT&#x27;s Most Important Change in Years | Wally System Explained</b></div></article><article class="fc"><button class="yt" type="button" data-id="76rTwcAsphE" aria-label="Play: FAQ Saison 2026 (in French)"><img src="../assets/media/press/76rTwcAsphE.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">19 min</span></button><div class="fb"><span class="fo">Championnat de France de Drift FFSA<span>16 Mar 2026</span></span><b>FAQ Saison 2026 (in French)</b></div></article><article class="fc"><a class="yt pr" href="https://royalds.cn/en/news/wally-telemetry-race-data-labs" target="_blank" rel="noopener" aria-label="Read: Royal Drift Series becomes part of the global Wally Drift Telemetry by Race Data Labs"><img src="../assets/media/logos/royal-drift-series.png" alt="Royal Drift Series" loading="lazy"><span class="dur">Press ↗</span></a><div class="fb"><span class="fo">Royal Drift Series<span>9 Apr 2026</span></span><b>Royal Drift Series becomes part of the global Wally Drift Telemetry by Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="DVXQhBYOS5s" aria-label="Play: Is This the Future of Drift Judging? | Driftheads x Race Data Labs"><img src="../assets/media/press/DVXQhBYOS5s.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">27 min</span></button><div class="fb"><span class="fo">DRIFTheads<span>19 Jun 2025</span></span><b>Is This the Future of Drift Judging? | Driftheads x Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="HStHyw1uYqQ" aria-label="Play: Race Data Labs and True Drift"><img src="../assets/media/press/HStHyw1uYqQ.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">131 min</span></button><div class="fb"><span class="fo">The Outerzone Podcast · Formula DRIFT<span>23 Sep 2026</span></span><b>Race Data Labs and True Drift</b></div></article></div>
+</div>
+
 <section id="contact" style="padding-top:0">
  <div class="k"><span class="n">07</span><span class="micro">联系我们</span></div>
  <h2 class="h" style="font-size:clamp(28px,3.6vw,54px);max-width:24ch">让下个赛季，成为人人都在谈论的那一季。</h2>
@@ -458,6 +465,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="full enq-foot"><button class="btn volt" type="submit">发送咨询</button><p class="enq-status" role="status" aria-live="polite"></p></div>
  </form>
 </section>
+
 <footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · 澳大利亚墨尔本</span><span class="flinks"><a href="../media/">媒体</a> · <a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span class="motto">The Original. The Best.<br>Enjoy Life. Do Fun Shit.</span></footer>
 <script>
 // count-up on proof band
