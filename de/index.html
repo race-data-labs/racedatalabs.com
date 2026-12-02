@@ -148,13 +148,9 @@ h2.h{font-size:clamp(30px,4.4vw,66px);max-width:20ch}
 .upt-n b.ug{position:relative;display:inline-block}
 .upt-n b.ug em{font-style:normal}
 .upt-n b.ug::after{content:"";position:absolute;inset:-4% -2%;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(10,10,12,.38) 0 2px,transparent 2px 7px);animation:uscan 1.2s linear infinite}
-.upt.on .upt-n b.ug{animation:uglitch 5s steps(1) infinite 1.8s}
-@keyframes uglitch{0%,86%,100%{transform:none;text-shadow:none;clip-path:none}
- 87%{transform:translateX(-6px) skewX(-6deg);text-shadow:6px 0 var(--magenta),-6px 0 var(--paper)}
- 88%{transform:translateX(5px);clip-path:inset(12% 0 58% 0);text-shadow:-8px 0 var(--magenta)}
- 89%{transform:translateX(-3px);clip-path:inset(55% 0 8% 0);text-shadow:7px 0 var(--paper)}
- 90%{transform:none;clip-path:none;text-shadow:3px 0 var(--magenta)}
- 91%{transform:translateX(2px) skewX(4deg);text-shadow:-4px 0 var(--magenta),4px 0 var(--paper)}}
+.upt-n b.ug{background:linear-gradient(100deg,var(--volt) 0%,var(--volt) 36%,#ff8fb8 44%,var(--magenta) 50%,#ff8fb8 56%,var(--volt) 64%,var(--volt) 100%);background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.upt.on .upt-n b.ug{animation:uwave 4.2s cubic-bezier(.45,0,.55,1) infinite 1.8s}
+@keyframes uwave{0%{background-position:100% 0}62%,100%{background-position:0 0}}
 @keyframes uscan{to{background-position:0 7px}}
 @keyframes ustripe{to{background-position:34px 0}}
 .upt-bar span::after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,240,.85),transparent);transform:translateX(-120%);animation:usweep 2.6s cubic-bezier(.5,0,.3,1) infinite 1.8s}
