@@ -11,7 +11,12 @@ nav.top .links a.ext{color:var(--volt)}
 nav.top .links a{white-space:nowrap}nav.top .btn{white-space:nowrap}
 @media(max-width:1560px){nav.top .links{gap:18px}nav.top .links a.opt{display:none}}
 @media(max-width:1200px){nav.top .links a.opt2{display:none}}
-footer .flinks a{color:var(--grey)}footer .flinks a:hover{color:var(--paper)}
+footer .flinks a{color:var(--grey)}
+.feat{max-width:1440px;margin:0 auto;padding:0 var(--pad) 70px;display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap}
+.feat>.micro{flex-basis:100%}
+.feat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.feat li{font-weight:800;font-size:clamp(12px,1.1vw,15px);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);border:1px solid var(--line);padding:10px 14px}
+@media(max-width:720px){.feat ul{gap:8px}.feat li{padding:8px 10px}}footer .flinks a:hover{color:var(--paper)}
 .hero{position:relative;min-height:calc(100vh - 69px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .l{padding:clamp(40px,6vw,90px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(40px,5.6vw,90px)}
@@ -220,7 +225,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 @media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
 </style><style>.way+.way::before{content:"ODER";font-size:10px}</style><script>window.RDL_T={"home": {"sending": "Wird gesendet…", "sent": "Gesendet", "ok": "Danke. Ihre Anfrage ist eingegangen. Wir melden uns innerhalb eines Werktags.", "err": "Das hat leider nicht geklappt ({error}). Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp.", "submit": "Anfrage senden"}, "series": {"sending": "Wird gesendet…", "sent": "Gesendet", "ok": "Danke. Ihre Nachricht ist eingegangen. Wir antworten innerhalb eines Werktags.", "err": "Das hat leider nicht geklappt ({error}). Bitte versuchen Sie es erneut.", "submit": "Sprechen wir"}, "stop": "."}</script></head><body>
 <nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
- <div class="links"><a href="#comps">Meisterschaften</a><a class="opt" href="#watch">Video</a><a class="opt2" href="#offer">Unser Angebot</a><a class="opt" href="#wins">Was Sie bekommen</a><a class="opt" href="#fit">So läuft’s</a><a class="opt2" href="#series">Für Serien</a><a href="#contact">Kontakt</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
+ <div class="links"><a href="#comps">Meisterschaften</a><a class="opt" href="#watch">Video</a><a class="opt2" href="#offer">Unser Angebot</a><a class="opt" href="#wins">Was Sie bekommen</a><a class="opt" href="#fit">So läuft’s</a><a class="opt2" href="#series">Für Serien</a><a href="#contact">Kontakt</a><a class="opt" href="../media/">Medien</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
  <a class="btn volt" href="#contact">Sprechen wir</a><details class="langsw"><summary aria-label="Language">DE</summary><div class="langmenu"><a href="../" hreflang="en" lang="en">EN</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../de/" hreflang="de" lang="de" aria-current="true">DE</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
 
 <header class="hero">
@@ -297,6 +302,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   </div>
  </div>
 </section>
+<div class="feat" aria-label="Bekannt aus"><span class="micro m">Bekannt aus</span><ul><li>Formula DRIFT</li><li>The Outerzone Podcast</li><li>SEMA News</li><li>Daily Driver Media</li><li>DRIFTheads</li><li>Royal Drift Series</li><li>Jacob Gettins</li></ul><a class="btn" href="../media/">Alle Medien &amp; Interviews →</a></div>
 
 <section id="offer">
  <div class="k"><span class="n">03</span><span class="micro">Unser Angebot</span></div>
@@ -420,7 +426,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="full enq-foot"><button class="btn volt" type="submit">Anfrage senden</button><p class="enq-status" role="status" aria-live="polite"></p></div>
  </form>
 </section>
-<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · Melbourne, Australien</span><span class="flinks"><a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span>Kein Bauchgefühl. Keine leeren Versprechen.</span></footer>
+<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · Melbourne, Australien</span><span class="flinks"><a href="../media/">Medien</a> · <a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span>Kein Bauchgefühl. Keine leeren Versprechen.</span></footer>
 <script>
 // count-up on proof band
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,to=+b.dataset.to,suf=b.dataset.suf||'';let t0;
