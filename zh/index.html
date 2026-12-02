@@ -7,6 +7,11 @@ nav.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betw
 nav.top .links{display:flex;gap:26px}
 nav.top .links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
 nav.top .links a:hover{color:var(--paper)}
+nav.top .links a.ext{color:var(--volt)}
+nav.top .links a{white-space:nowrap}nav.top .btn{white-space:nowrap}
+@media(max-width:1560px){nav.top .links{gap:18px}nav.top .links a.opt{display:none}}
+@media(max-width:1200px){nav.top .links a.opt2{display:none}}
+footer .flinks a{color:var(--grey)}footer .flinks a:hover{color:var(--paper)}
 .hero{position:relative;min-height:calc(100vh - 69px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .l{padding:clamp(40px,6vw,90px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(40px,5.6vw,90px)}
@@ -215,7 +220,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 @media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;800&display=swap"><style>:root{--mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace}body,input,textarea,select,button{font-family:var(--mono)}.h,h1,h2,h3{letter-spacing:0!important;line-height:1.25}</style><style>.way+.way::before{content:"或";font-size:11px}</style><script>window.RDL_T={"home": {"sending": "发送中……", "sent": "已发送", "ok": "谢谢，您的咨询已收到。我们会在一个工作日内与您联系。", "err": "抱歉，发送失败（{error}）。请重试，或通过 WhatsApp 联系我们。", "submit": "发送咨询"}, "series": {"sending": "发送中……", "sent": "已发送", "ok": "谢谢，您的留言已收到。我们会在一个工作日内回复。", "err": "抱歉，发送失败（{error}）。请重试。", "submit": "和我们聊聊"}, "stop": "。"}</script></head><body>
 <nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
- <div class="links"><a href="#comps">合作赛事</a><a href="#watch">视频</a><a href="#offer">服务内容</a><a href="#wins">您的收获</a><a href="#fit">合作流程</a><a href="#series">系列赛方案</a><a href="#contact">联系我们</a></div>
+ <div class="links"><a href="#comps">合作赛事</a><a class="opt" href="#watch">视频</a><a class="opt2" href="#offer">服务内容</a><a class="opt" href="#wins">您的收获</a><a class="opt" href="#fit">合作流程</a><a class="opt2" href="#series">系列赛方案</a><a href="#contact">联系我们</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
  <a class="btn volt" href="#contact">和我们聊聊</a><details class="langsw"><summary aria-label="Language">中文</summary><div class="langmenu"><a href="../" hreflang="en" lang="en">EN</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
 
 <header class="hero">
@@ -415,7 +420,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="full enq-foot"><button class="btn volt" type="submit">发送咨询</button><p class="enq-status" role="status" aria-live="polite"></p></div>
  </form>
 </section>
-<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · 澳大利亚墨尔本</span><span>不靠猜。不画饼。</span></footer>
+<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · 澳大利亚墨尔本</span><span class="flinks"><a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span>不靠猜。不画饼。</span></footer>
 <script>
 // count-up on proof band
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,to=+b.dataset.to,suf=b.dataset.suf||'';let t0;

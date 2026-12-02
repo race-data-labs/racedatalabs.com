@@ -7,6 +7,11 @@ nav.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betw
 nav.top .links{display:flex;gap:26px}
 nav.top .links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
 nav.top .links a:hover{color:var(--paper)}
+nav.top .links a.ext{color:var(--volt)}
+nav.top .links a{white-space:nowrap}nav.top .btn{white-space:nowrap}
+@media(max-width:1560px){nav.top .links{gap:18px}nav.top .links a.opt{display:none}}
+@media(max-width:1200px){nav.top .links a.opt2{display:none}}
+footer .flinks a{color:var(--grey)}footer .flinks a:hover{color:var(--paper)}
 .hero{position:relative;min-height:calc(100vh - 69px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .l{padding:clamp(40px,6vw,90px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(40px,5.6vw,90px)}
@@ -215,7 +220,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 @media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
 </style><style>.way+.way::before{content:"ODER";font-size:10px}</style><script>window.RDL_T={"home": {"sending": "Wird gesendet…", "sent": "Gesendet", "ok": "Danke. Ihre Anfrage ist eingegangen. Wir melden uns innerhalb eines Werktags.", "err": "Das hat leider nicht geklappt ({error}). Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp.", "submit": "Anfrage senden"}, "series": {"sending": "Wird gesendet…", "sent": "Gesendet", "ok": "Danke. Ihre Nachricht ist eingegangen. Wir antworten innerhalb eines Werktags.", "err": "Das hat leider nicht geklappt ({error}). Bitte versuchen Sie es erneut.", "submit": "Sprechen wir"}, "stop": "."}</script></head><body>
 <nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
- <div class="links"><a href="#comps">Meisterschaften</a><a href="#watch">Video</a><a href="#offer">Unser Angebot</a><a href="#wins">Was Sie bekommen</a><a href="#fit">So läuft’s</a><a href="#series">Für Serien</a><a href="#contact">Kontakt</a></div>
+ <div class="links"><a href="#comps">Meisterschaften</a><a class="opt" href="#watch">Video</a><a class="opt2" href="#offer">Unser Angebot</a><a class="opt" href="#wins">Was Sie bekommen</a><a class="opt" href="#fit">So läuft’s</a><a class="opt2" href="#series">Für Serien</a><a href="#contact">Kontakt</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
  <a class="btn volt" href="#contact">Sprechen wir</a><details class="langsw"><summary aria-label="Language">DE</summary><div class="langmenu"><a href="../" hreflang="en" lang="en">EN</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../de/" hreflang="de" lang="de" aria-current="true">DE</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
 
 <header class="hero">
@@ -415,7 +420,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="full enq-foot"><button class="btn volt" type="submit">Anfrage senden</button><p class="enq-status" role="status" aria-live="polite"></p></div>
  </form>
 </section>
-<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · Melbourne, Australien</span><span>Kein Bauchgefühl. Keine leeren Versprechen.</span></footer>
+<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · Melbourne, Australien</span><span class="flinks"><a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span>Kein Bauchgefühl. Keine leeren Versprechen.</span></footer>
 <script>
 // count-up on proof band
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,to=+b.dataset.to,suf=b.dataset.suf||'';let t0;

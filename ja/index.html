@@ -7,6 +7,11 @@ nav.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betw
 nav.top .links{display:flex;gap:26px}
 nav.top .links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
 nav.top .links a:hover{color:var(--paper)}
+nav.top .links a.ext{color:var(--volt)}
+nav.top .links a{white-space:nowrap}nav.top .btn{white-space:nowrap}
+@media(max-width:1560px){nav.top .links{gap:18px}nav.top .links a.opt{display:none}}
+@media(max-width:1200px){nav.top .links a.opt2{display:none}}
+footer .flinks a{color:var(--grey)}footer .flinks a:hover{color:var(--paper)}
 .hero{position:relative;min-height:calc(100vh - 69px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .l{padding:clamp(40px,6vw,90px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(40px,5.6vw,90px)}
@@ -215,7 +220,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 @media(max-width:520px){nav.top>a.btn{display:none}.langsw{margin-inline-start:auto}.langsw summary{padding:8px 9px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;800&display=swap"><style>:root{--mono:"JetBrains Mono","Noto Sans JP",ui-monospace,monospace}body,input,textarea,select,button{font-family:var(--mono)}.h,h1,h2,h3{letter-spacing:0!important;line-height:1.25}</style><style>.way+.way::before{content:"または";font-size:10px}</style><script>window.RDL_T={"home": {"sending": "送信中…", "sent": "送信完了", "ok": "ありがとうございます。お問い合わせを受け付けました。1営業日以内にご連絡します。", "err": "申し訳ありません。送信できませんでした（{error}）。もう一度お試しいただくか、WhatsApp でご連絡ください。", "submit": "お問い合わせを送信"}, "series": {"sending": "送信中…", "sent": "送信完了", "ok": "ありがとうございます。メッセージを受け付けました。1営業日以内にご返信します。", "err": "申し訳ありません。送信できませんでした（{error}）。もう一度お試しください。", "submit": "相談する"}, "stop": "。"}</script></head><body>
 <nav class="top"><rdl-mark variant="oneline" size="22px"></rdl-mark>
- <div class="links"><a href="#comps">導入実績</a><a href="#watch">動画</a><a href="#offer">提供サービス</a><a href="#wins">導入メリット</a><a href="#fit">導入の流れ</a><a href="#series">シリーズ向け</a><a href="#contact">お問い合わせ</a></div>
+ <div class="links"><a href="#comps">導入実績</a><a class="opt" href="#watch">動画</a><a class="opt2" href="#offer">提供サービス</a><a class="opt" href="#wins">導入メリット</a><a class="opt" href="#fit">導入の流れ</a><a class="opt2" href="#series">シリーズ向け</a><a href="#contact">お問い合わせ</a><a href="../udsm/">UDSM</a><a class="ext" href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server ↗</a></div>
  <a class="btn volt" href="#contact">相談する</a><details class="langsw"><summary aria-label="Language">日本語</summary><div class="langmenu"><a href="../" hreflang="en" lang="en">EN</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></div></details></nav>
 
 <header class="hero">
@@ -415,7 +420,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="full enq-foot"><button class="btn volt" type="submit">お問い合わせを送信</button><p class="enq-status" role="status" aria-live="polite"></p></div>
  </form>
 </section>
-<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · オーストラリア・メルボルン</span><span>憶測なし。空約束なし。</span></footer>
+<footer class="micro"><span>© 2026 Race Data Labs Pty Ltd · オーストラリア・メルボルン</span><span class="flinks"><a href="../udsm/">UDSM v1</a> · <a href="../udsm2/">UDSM v2</a> · <a href="https://data.racedatalabs.com" target="_blank" rel="noopener">Wally Server Online ↗</a></span><span>憶測なし。空約束なし。</span></footer>
 <script>
 // count-up on proof band
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,to=+b.dataset.to,suf=b.dataset.suf||'';let t0;
