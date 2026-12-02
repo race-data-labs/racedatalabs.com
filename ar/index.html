@@ -30,16 +30,11 @@ footer .flinks a{color:var(--grey)}
 .hero .r video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.75)}
 .hero .r .tag{position:absolute;left:18px;bottom:18px;background:var(--ink);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .hero .r .tag b{color:var(--volt)}
-/* full-bleed 16:9 header reel (desktop): video behind, text on a left-side fade */
-@media(min-width:961px){
-.hero{display:block;min-height:min(calc(100vh - 69px),56.25vw);display:flex;align-items:center}
-.hero .r{position:absolute;inset:0;border:0;z-index:0}
-.hero .r video{filter:saturate(.9) brightness(.85)}
-.hero .r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.96) 0%,rgba(10,10,12,.88) 30%,rgba(10,10,12,.35) 55%,rgba(10,10,12,0) 75%),linear-gradient(0deg,rgba(10,10,12,.7),rgba(10,10,12,0) 22%)}
-.hero .l{max-width:min(760px,56%)}
-}
-@media(max-width:960px){header.hero{grid-template-columns:minmax(0,1fr)}header.hero>.r{min-height:0;height:auto;width:100%;aspect-ratio:16/9}.hero>.r video{filter:none}}
-@media(min-width:961px){[dir=rtl] .hero .r::after{background:linear-gradient(270deg,rgba(10,10,12,.96) 0%,rgba(10,10,12,.88) 30%,rgba(10,10,12,.35) 55%,rgba(10,10,12,0) 75%),linear-gradient(0deg,rgba(10,10,12,.7),rgba(10,10,12,0) 22%)}}
+/* square header reel: shown whole, never cropped */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero .r{display:flex;align-items:center;justify-content:center;padding:clamp(24px,3.2vw,56px);background:radial-gradient(circle at 50% 50%,#16161b,var(--ink) 70%)}
+.hero .r video{position:relative;inset:auto;width:min(100%,calc(100vh - 69px - 2*clamp(24px,3.2vw,56px)));height:auto;aspect-ratio:1/1;object-fit:contain;filter:none;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
+@media(max-width:960px){header.hero{grid-template-columns:minmax(0,1fr)}header.hero>.r{min-height:0;padding:0 var(--pad) 32px;border-top:0}header.hero>.r video{width:100%}}
 .proof{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 .proof div{padding:26px 22px;border-right:1px solid var(--line)}
 .proof div:last-child{border:0}
