@@ -12,11 +12,20 @@ nav.top .links a{white-space:nowrap}nav.top .btn{white-space:nowrap}
 @media(max-width:1560px){nav.top .links{gap:18px}nav.top .links a.opt{display:none}}
 @media(max-width:1200px){nav.top .links a.opt2{display:none}}
 footer .flinks a{color:var(--grey)}
-.feat{max-width:1440px;margin:0 auto;padding:0 var(--pad) 70px;display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap}
-.feat>.micro{flex-basis:100%}
-.feat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;flex:1}
-.feat li{font-weight:800;font-size:clamp(12px,1.1vw,15px);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);border:1px solid var(--line);padding:10px 14px}
-@media(max-width:720px){.feat ul{gap:8px}.feat li{padding:8px 10px}}footer .flinks a:hover{color:var(--paper)}
+.feat{max-width:1440px;margin:0 auto;padding:0 var(--pad) 80px}
+.feat-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fc{border:1px solid var(--line);background:#0f0f12;display:flex;flex-direction:column;min-width:0}
+.fc .yt img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.85);transition:filter .3s}
+.fc .yt:hover img{filter:none}
+.fc .yt .dur{position:absolute;right:8px;bottom:8px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.1em;padding:4px 7px}
+.fc iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.fc .fb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.fc .fo{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--volt);display:flex;justify-content:space-between;gap:10px}
+.fc .fo span{color:var(--grey)}
+.fc b{font-size:15px;line-height:1.35;font-weight:800}
+@media(max-width:1100px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}}footer .flinks a:hover{color:var(--paper)}
 .hero{position:relative;min-height:calc(100vh - 69px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .l{padding:clamp(40px,6vw,90px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(40px,5.6vw,90px)}
@@ -73,8 +82,6 @@ h2.h{font-size:clamp(30px,4.4vw,66px);max-width:20ch}
 .comps .lg.sq img{max-height:38px;max-width:38px}
 .comps .lg.ph img{max-height:30px}
 .comps .nm{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(14px,1.25vw,18px);line-height:1.2;font-weight:800}
-.comps li:nth-child(-n+3) .rk{color:var(--volt)}
-.comps li:nth-child(1) .nm{background:var(--volt);color:var(--ink);padding:0 .2em;justify-self:start}
 .comps .cty{font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .comps .fl{display:inline-flex;gap:3px;flex:none}
 .comps .fl img{width:22px;height:16px;object-fit:cover;border:1px solid rgba(244,243,236,.18)}
@@ -300,7 +307,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
  <div class="stat"><b id="runs">0</b><span class="micro">在这些场地采集的跑动次数</span></div>
 </div>
 
-<section id="watch" style="padding-top:0">
+<section id="watch" style="padding-top:clamp(70px,9vw,120px)">
  <div class="watch">
   <div class="wv"><button class="yt" type="button" data-id="ZyhCe-pMMao" aria-label="播放：深度解读 Formula DRIFT 多年来最重要的变革——Wally 系统详解">
    <img src="../assets/media/fd-explainer.jpg?v=2" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
@@ -311,7 +318,10 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   </div>
  </div>
 </section>
-<div class="feat" aria-label="媒体报道"><span class="micro m">媒体报道</span><ul><li>Formula DRIFT</li><li>The Outerzone Podcast</li><li>SEMA News</li><li>Daily Driver Media</li><li>DRIFTheads</li><li>Royal Drift Series</li><li>Jacob Gettins</li></ul><a class="btn" href="../media/">全部媒体与访谈 →</a></div>
+<div class="feat" aria-label="媒体报道">
+ <div class="feat-h"><span class="micro m">媒体报道</span><a class="btn" href="../media/">全部媒体与访谈 →</a></div>
+ <div class="fgrid"><article class="fc"><button class="yt" type="button" data-id="9YNcLgSc6ao" aria-label="Play: Is This Really What Drifting Needs?"><img src="../assets/media/press/9YNcLgSc6ao.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">65 min</span></button><div class="fb"><span class="fo">Josiah Fallaise<span>6 Nov 2026</span></span><b>Is This Really What Drifting Needs?</b></div></article><article class="fc"><button class="yt" type="button" data-id="qXmjWpqpCc4" aria-label="Play: The Tech Changing Drift Forever w/ Race Data Labs"><img src="../assets/media/press/qXmjWpqpCc4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">143 min</span></button><div class="fb"><span class="fo">The Outerzone Podcast · Formula DRIFT<span>11 Mar 2026</span></span><b>The Tech Changing Drift Forever w/ Race Data Labs</b></div></article><article class="fc"><button class="yt" type="button" data-id="RFjjuiJxnJE" aria-label="Play: James Deane vs Matt Field | #FDSEA | Race Data Labs Review"><img src="../assets/media/press/RFjjuiJxnJE.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">15 min</span></button><div class="fb"><span class="fo">Formula DRIFT<span>3 Sep 2026</span></span><b>James Deane vs Matt Field | #FDSEA | Race Data Labs Review</b></div></article><article class="fc"><button class="yt" type="button" data-id="yyLqTB1vSjo" aria-label="Play: Everyone Is Wrong About Formula Drift&#x27;s New Wally Judging System"><img src="../assets/media/press/yyLqTB1vSjo.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">21 min</span></button><div class="fb"><span class="fo">Jacob Gettins<span>2 Jun 2026</span></span><b>Everyone Is Wrong About Formula Drift&#x27;s New Wally Judging System</b></div></article><article class="fc"><button class="yt" type="button" data-id="gUC_8Ga4Hk4" aria-label="Play: Did the Wally System Work in Formula Drift? (Behind the Camera EP 113)"><img src="../assets/media/press/gUC_8Ga4Hk4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">119 min</span></button><div class="fb"><span class="fo">Daily Driver Media<span>5 Nov 2026</span></span><b>Did the Wally System Work in Formula Drift? (Behind the Camera EP 113)</b></div></article><article class="fc"><button class="yt" type="button" data-id="DVXQhBYOS5s" aria-label="Play: Is This the Future of Drift Judging? | Driftheads x Race Data Labs"><img src="../assets/media/press/DVXQhBYOS5s.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">27 min</span></button><div class="fb"><span class="fo">DRIFTheads<span>19 Jun 2025</span></span><b>Is This the Future of Drift Judging? | Driftheads x Race Data Labs</b></div></article></div>
+</div>
 
 <section id="offer">
  <div class="k"><span class="n">03</span><span class="micro">服务内容</span></div>
