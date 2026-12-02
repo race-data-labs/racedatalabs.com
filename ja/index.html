@@ -139,11 +139,33 @@ h2.h{font-size:clamp(30px,4.4vw,66px);max-width:20ch}
 .upt-n b{font-size:clamp(84px,17vw,260px);font-weight:800;line-height:.82;color:var(--volt);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .upt-n b i{font-style:normal;font-size:.5em;letter-spacing:0}
 .upt-n span{font-size:clamp(20px,2.6vw,40px);font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding-bottom:.4em}
-.upt-bar{position:relative;height:10px;background:var(--magenta);margin-top:clamp(22px,3vw,36px);max-width:1100px}
-.upt-bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--volt);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.upt-bar{position:relative;height:16px;background:var(--magenta);margin-top:clamp(22px,3vw,36px);max-width:1100px;overflow:visible}
+.upt-bar span{position:absolute;inset:0 auto 0 0;width:0;overflow:hidden;background:repeating-linear-gradient(-45deg,var(--volt) 0 12px,#c9bf0f 12px 24px);background-size:34px 34px;transition:width 1.6s cubic-bezier(.2,.7,.2,1);animation:ustripe .9s linear infinite}
 .upt.on .upt-bar span{width:99.91%}
 .upt h2{font-size:clamp(28px,4.4vw,68px);margin-top:clamp(24px,3vw,40px)}.upt .nw{white-space:nowrap}
 .upt-p{color:#c9c8c0;margin-top:16px;font-size:17px;max-width:52ch}
+/* uptime attention effects (volt only, motion-safe) */
+.upt-n b.ug{position:relative;display:inline-block}
+.upt-n b.ug em{font-style:normal}
+.upt-n b.ug::after{content:"";position:absolute;inset:-4% -2%;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(10,10,12,.38) 0 2px,transparent 2px 7px);animation:uscan 1.2s linear infinite}
+.upt.on .upt-n b.ug{animation:uglitch 5s steps(1) infinite 1.8s}
+@keyframes uglitch{0%,86%,100%{transform:none;text-shadow:none;clip-path:none}
+ 87%{transform:translateX(-6px) skewX(-6deg);text-shadow:6px 0 var(--magenta),-6px 0 var(--paper)}
+ 88%{transform:translateX(5px);clip-path:inset(12% 0 58% 0);text-shadow:-8px 0 var(--magenta)}
+ 89%{transform:translateX(-3px);clip-path:inset(55% 0 8% 0);text-shadow:7px 0 var(--paper)}
+ 90%{transform:none;clip-path:none;text-shadow:3px 0 var(--magenta)}
+ 91%{transform:translateX(2px) skewX(4deg);text-shadow:-4px 0 var(--magenta),4px 0 var(--paper)}}
+@keyframes uscan{to{background-position:0 7px}}
+@keyframes ustripe{to{background-position:34px 0}}
+.upt-bar span::after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,240,.85),transparent);transform:translateX(-120%);animation:usweep 2.6s cubic-bezier(.5,0,.3,1) infinite 1.8s}
+@keyframes usweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(420%)}}
+.upt-bar .cap{position:absolute;right:-4px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--volt);text-decoration:none;opacity:0;transition:opacity .3s 1.6s}
+.upt.on .upt-bar .cap{opacity:1;animation:upulse 1.4s ease-out infinite 1.8s}
+@keyframes upulse{0%{box-shadow:0 0 0 0 rgba(242,231,29,.7)}100%{box-shadow:0 0 0 18px rgba(242,231,29,0)}}
+.upt-ticks{max-width:1100px;height:10px;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(244,243,236,.35) 0 1px,transparent 1px 10%) ,repeating-linear-gradient(90deg,rgba(244,243,236,.15) 0 1px,transparent 1px 2%);background-size:100% 10px,100% 5px;background-repeat:no-repeat;opacity:0;transition:opacity .6s 1.2s}
+.upt.on .upt-ticks{opacity:1}
+@media(prefers-reduced-motion:reduce){.upt-n b.ug,.upt-n b.ug::after,.upt-bar span,.upt-bar span::after,.upt-bar .cap{animation:none!important}}
+
 .been{margin-top:clamp(44px,6vw,80px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
 .been h3{font-size:clamp(22px,2.6vw,38px);max-width:44ch;line-height:1.15}
 .been h3 em{font-style:normal;color:var(--volt)}
@@ -355,8 +377,9 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 <section id="uptime" class="upt" aria-label="稼働率 99.91%">
  <div class="upt-in">
   <p class="micro m">信頼性</p>
-  <div class="upt-n"><b>99.91<i>%</i></b><span>稼働率</span></div>
-  <div class="upt-bar" aria-hidden="true"><span></span></div>
+  <div class="upt-n"><b class="ug"><em class="uv">99.91</em><i>%</i></b><span>稼働率</span></div>
+  <div class="upt-bar" aria-hidden="true"><span></span><s class="cap"></s></div>
+  <div class="upt-ticks" aria-hidden="true"></div>
   <h2 class="h">実証済み。<br><span class="nw">ミリタリーグレードの</span>成果物。</h2>
   <p class="upt-p">16か国のチャンピオンシップ、競技の最高峰の舞台で。大会が本番を迎えれば、私たちも本番です。</p>
   <div class="been">
@@ -482,7 +505,7 @@ ob.onclick=()=>{const o=ef.hidden;ef.hidden=!o;ob.setAttribute('aria-expanded',o
 document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceChildren(f);b.style.cursor='default'},{once:true}));
 </script>
 <script>
-(()=>{const u=document.getElementById('uptime');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){u.classList.add('on');o.disconnect()}}),{threshold:.3}).observe(u)})();
+(()=>{const u=document.getElementById('uptime'),v=u.querySelector('.uv'),T=99.91,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){u.classList.add('on');o.disconnect();if(rm)return;let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1600),x=T*(1-Math.pow(1-p,3));v.textContent=(p<1?x:T).toFixed(2).replace('.',/^(fr|de|it|es)/.test(document.documentElement.lang)?',':'.');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.3}).observe(u)})();
 </script>
 <script>
 (()=>{const T=Object.assign({sending:'Sending…',sent:'Sent',ok:"Thanks. Your enquiry is in. We'll be in touch within one business day.",err:"Sorry, that didn't send ({error}). Please try again, or message us on WhatsApp.",submit:'Send inquiry'},(window.RDL_T||{}).home);const f=document.getElementById('enq'),st=f.querySelector('.enq-status'),bt=f.querySelector('button[type=submit]');
