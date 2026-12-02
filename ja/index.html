@@ -495,7 +495,7 @@ document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{cons
 (()=>{const u=document.getElementById('uptime'),v=u.querySelector('.uv'),T=99.91,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){u.classList.add('on');o.disconnect();if(rm)return;let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1600),x=T*(1-Math.pow(1-p,3));v.textContent=(p<1?x:T).toFixed(2).replace('.',/^(fr|de|it|es)/.test(document.documentElement.lang)?',':'.');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.3}).observe(u)})();
 (()=>{const u=document.getElementById('uptime'),n=u.querySelector('.upt-n b.ug'),bar=u.querySelector('.upt-bar span');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const P=3600,H=1400,ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;let vis=false,t0=null;
+ const P=2200,H=350,ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;let vis=false,t0=null;
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(tick)}).observe(u);
  function tick(t){if(!vis)return;if(!u.classList.contains('on')){requestAnimationFrame(tick);return}t0??=t+1600;
   const nr=n.getBoundingClientRect(),bp=bar.parentElement.getBoundingClientRect(),L=Math.min(nr.left,bp.left),R=Math.max(nr.right,bp.right),U=R-L,G=U*1.6;
