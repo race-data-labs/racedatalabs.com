@@ -30,6 +30,16 @@ footer .flinks a{color:var(--grey)}
 .hero .r video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.75)}
 .hero .r .tag{position:absolute;left:18px;bottom:18px;background:var(--ink);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .hero .r .tag b{color:var(--volt)}
+/* full-bleed 16:9 header reel (desktop): video behind, text on a left-side fade */
+@media(min-width:961px){
+.hero{display:block;min-height:min(calc(100vh - 69px),56.25vw);display:flex;align-items:center}
+.hero .r{position:absolute;inset:0;border:0;z-index:0}
+.hero .r video{filter:saturate(.9) brightness(.85)}
+.hero .r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.96) 0%,rgba(10,10,12,.88) 30%,rgba(10,10,12,.35) 55%,rgba(10,10,12,0) 75%),linear-gradient(0deg,rgba(10,10,12,.7),rgba(10,10,12,0) 22%)}
+.hero .l{max-width:min(760px,56%)}
+}
+@media(max-width:960px){header.hero{grid-template-columns:minmax(0,1fr)}header.hero>.r{min-height:0;height:auto;width:100%;aspect-ratio:16/9}.hero>.r video{filter:none}}
+@media(min-width:961px){[dir=rtl] .hero .r::after{background:linear-gradient(270deg,rgba(10,10,12,.96) 0%,rgba(10,10,12,.88) 30%,rgba(10,10,12,.35) 55%,rgba(10,10,12,0) 75%),linear-gradient(0deg,rgba(10,10,12,.7),rgba(10,10,12,0) 22%)}}
 .proof{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 .proof div{padding:26px 22px;border-right:1px solid var(--line)}
 .proof div:last-child{border:0}
@@ -235,7 +245,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <p class="sub">16 个国家的 12 项锦标赛信赖 Race Data Labs，成绩判得准。不靠猜，不画饼，成绩里没有 AI。</p>
   <div class="ctas"><a class="btn volt" href="#contact">把 Wally 带进您的赛事</a><a class="btn wa" href="#contact">WhatsApp 联系 RDL</a></div>
  </div>
- <div class="r"><video src="../assets/media/vis_chase.mp4" poster="../assets/media/vis_chase.jpg" autoplay muted loop playsinline></video><span class="tag"><b>■</b>追走回放 · Wally 3D</span></div>
+ <div class="r"><video src="../assets/media/hero_reel.mp4" poster="../assets/media/hero_reel.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
 </header>
 
 <div class="proof" aria-label="实证">
