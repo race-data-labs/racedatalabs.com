@@ -143,7 +143,7 @@ h2.h{font-size:clamp(30px,4.4vw,66px);max-width:20ch}
 .upt-bar span{position:absolute;inset:0 auto 0 0;width:0;overflow:hidden;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
 .upt.on .upt-bar span{width:99.91%}
 .upt h2{font-size:clamp(28px,4.4vw,68px);margin-top:clamp(24px,3vw,40px)}.upt .nw{white-space:nowrap}
-.upt-p{color:#c9c8c0;margin-top:16px;font-size:17px;max-width:52ch}
+.upt-p{color:#c9c8c0;margin-top:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.55;max-width:60ch}.upt-p .nc{color:var(--paper);text-transform:uppercase;letter-spacing:.06em}
 /* uptime: one magenta plume flowing across the number and the bar, in sync (positions set by JS) */
 .upt-n b.ug{position:relative;display:inline-block}
 .upt-n b.ug em{font-style:normal}
@@ -368,7 +368,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
   <div class="upt-bar" aria-hidden="true"><span></span></div>
   <div class="upt-ticks" aria-hidden="true"></div>
   <h2 class="h">مُثبَت.<br><span class="nw">بمعايير عسكرية</span> في كل ما نسلّمه.</h2>
-  <p class="upt-p">بطولات في 16 دولة، في أكبر محافل هذه الرياضة. حين تنطلق فعاليتكم على الهواء، ننطلق معها.</p>
+  <p class="upt-p">حين لا تحتمل النتائج الرسمية أي مخاطرة، ولا يمكن للعرض أن يتوقف.<br><b class="nc">بلا أي تنازلات.</b><br>سجلّ حافل لا يقبل التشكيك.</p>
   <div class="been">
    <h3 class="h">أكبر الحلبات وأعقد التجهيزات في العالم.<br><em>خضناها كلها من قبل.</em></h3>
    <p class="tags">حلبات الشوارع <i>/</i> الملاعب <i>/</i> الصحاري <i>/</i> أربع قارات</p>
@@ -495,10 +495,10 @@ document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{cons
 (()=>{const u=document.getElementById('uptime'),v=u.querySelector('.uv'),T=99.91,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){u.classList.add('on');o.disconnect();if(rm)return;let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1600),x=T*(1-Math.pow(1-p,3));v.textContent=(p<1?x:T).toFixed(2).replace('.',/^(fr|de|it|es)/.test(document.documentElement.lang)?',':'.');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.3}).observe(u)})();
 (()=>{const u=document.getElementById('uptime'),n=u.querySelector('.upt-n b.ug'),bar=u.querySelector('.upt-bar span');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const S=5200;let vis=false,t0=null;
+ const S=3470;let vis=false,t0=null;
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(tick)}).observe(u);
  function tick(t){if(!vis)return;if(!u.classList.contains('on')){requestAnimationFrame(tick);return}t0??=t+1400;
-  const nr=n.getBoundingClientRect(),bp=bar.parentElement.getBoundingClientRect(),L=Math.min(nr.left,bp.left),R=Math.max(nr.right,bp.right),U=R-L,G=U*.85;
+  const nr=n.getBoundingClientRect(),bp=bar.parentElement.getBoundingClientRect(),L=Math.min(nr.left,bp.left),R=Math.max(nr.right,bp.right),U=R-L,G=U*1.275;
   const X=L+((t-t0)/S)*U;
   for(const [el,r] of [[n,nr],[bar,bar.getBoundingClientRect()]]){el.style.backgroundSize=G+'px 100%';el.style.backgroundPosition=(((X-r.left)%G)+G)%G-G+'px 0'}
   requestAnimationFrame(tick)}})();
