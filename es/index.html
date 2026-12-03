@@ -15,6 +15,7 @@ footer .flinks a{color:var(--grey)}
 .cbox{border:3px solid var(--volt);padding:clamp(24px,4vw,60px);background:linear-gradient(180deg,rgba(242,231,29,.06),rgba(242,231,29,0) 45%);position:relative}
 .cbox::before{content:"";position:absolute;left:-3px;top:-3px;width:clamp(60px,8vw,120px);height:8px;background:var(--volt)}
 [dir=rtl] .cbox::before{left:auto;right:-3px}.cus{display:inline-block;background:var(--volt);color:var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(14px,1.3vw,18px);padding:8px 14px;margin:0 0 14px}
+.h .hl{font-style:normal;background:var(--volt);color:var(--ink);padding:.04em .2em 0;margin:.12em 0 0 -.2em;display:inline-block;line-height:1.05;max-width:100%}#trust h2{margin-bottom:.5em}[dir=rtl] .h .hl{margin:.12em -.2em 0 0}
 .ctab{padding-block:clamp(40px,5vw,64px)}
 .ctab-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--volt);padding:clamp(22px,3vw,36px)}
 .ctab h2{font-size:clamp(22px,2.6vw,38px);margin:0;max-width:30ch}
@@ -350,7 +351,7 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
 <section id="trust">
  <div class="rules">
   <div><div class="k"><span class="n">02</span><span class="micro">Autoridad</span></div>
-   <h2 class="h">No copiamos reglamentos. Los escribimos.</h2>
+   <h2 class="h">No copiamos reglamentos. <em class="hl">Los escribimos.</em></h2>
    <p class="lead">Somos autores de los reglamentos y normativas de drift que otros copian, construidos codo a codo y en consulta con los mejores pilotos, equipos, jueces y organizadores del mundo.</p>
    <p class="lead strong">Experiencia y resultados que nadie puede replicar.</p></div>
   <div class="docs">
@@ -383,8 +384,6 @@ rdl-mark{direction:ltr;unicode-bidi:isolate}
  </ol>
  <p class="micro" style="margin-top:16px">Lista provisional: orden, años y nombres por confirmar.</p>
 </section>
-
-<section style="padding-top:0;padding-bottom:60px"><div class="zero"><p class="micro m">Formula DRIFT 2026</p><p class="zb"><b>Cero</b> resultados impugnados tras la primera ronda.</p><p class="micro">Los equipos que salieron a buscar errores no encontraron ninguno.</p></div></section>
 
 <section style="padding-top:0"><div class="quotes">
  <div><blockquote>El sistema Wally hace que todos jueguen limpio, y les muestra a todos lo que hace falta. Con esa transparencia, todos están a la altura.</blockquote><cite class="micro">Fredric Aasbo · Campeón de Formula DRIFT <span class="m">// entrevista de FD, falta permiso</span></cite></div>
